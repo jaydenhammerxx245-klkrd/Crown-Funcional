@@ -94,7 +94,7 @@ Códigos obtenidos por endpoint:
 | Usuario | 201 | 200 | 200 | 200 | 204 · 404 |
 | Reserva | 201 · **422** ×4 | 200 | 200 | 200 | 204 |
 
-Además, `ApiHttpTests` (11 pruebas automáticas) verifica los códigos 201, 400, 404, 409 y 422 levantando la API en memoria, y en total pasan **65 pruebas** (`dotnet test`).
+Además, `ApiHttpTests` (11 pruebas automáticas) verifica los códigos 201, 400, 404, 409 y 422 levantando la API en memoria, y en total pasan **67 pruebas** (`dotnet test`).
 
 ## 5. Cómo ejecutar y probar
 
@@ -125,4 +125,4 @@ dotnet run --launch-profile http
    - `DELETE /api/ClienteApi/1` → **409**: no se puede borrar un cliente con reservas.
 6. **Usuario (20 s).** Mostrar que `GET` no devuelve la clave.
 7. **Persistencia (20 s).** Detener y volver a iniciar la aplicación; `GET` sigue mostrando los datos.
-8. **Cierre (20 s).** `dotnet test` → 65 pruebas correctas.
+8. **Cierre (20 s).** `dotnet test` → 67 pruebas correctas.
