@@ -72,43 +72,62 @@ Passed!  - Failed: 0, Passed: 16, Skipped: 0, Total: 16 - HotelManagement.Integr
 
 ### 3.1 En la API (aplicación en ejecución)
 
-Datos previos: cliente 1; habitación 1 (“101”, 80/noche, disponible); habitación 2 (“102”, no disponible).
+Las capturas siguientes son la **salida cruda** de la aplicación en ejecución (Kestrel en `http://localhost:5290`), guardadas en `docs/evidencias/`. Datos: cliente 1 (Alisson García); habitación 101 creada por API para la demostración (80 por noche, disponible); habitación 1502 no disponible.
 
 **Reserva exitosa**
 
 ```http
 POST /api/ReservaApi
-{"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-01","fechaSalida":"2026-12-04"}
+{"idCliente":1,"idHabitacion":41,"fechaEntrada":"2027-02-10","fechaSalida":"2027-02-13"}
 ```
 ```
-HTTP 201 Created
-{"idReserva":1,"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-01T00:00:00",
- "fechaSalida":"2026-12-04T00:00:00","total":240.0,"noches":3}
+HTTP/1.1 201 Created
+{"idReserva":5,"idCliente":1,"idHabitacion":41,"fechaEntrada":"2027-02-10T00:00:00",
+ "fechaSalida":"2027-02-13T00:00:00","total":240.0,"huesped":null,
+ "atendidoPor":null,"noches":3}
 ```
 
-**Reserva rechazada por regla de negocio (solapamiento)**
+El cliente **no envía `total`**: el sistema calcula 3 noches × 80 = 240. (Salida completa: `docs/evidencias/api-reserva-exitosa.txt`.)
+
+**Reserva rechazada por regla de negocio (solapamiento)** — se repite la misma petición:
 
 ```http
 POST /api/ReservaApi
-{"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-03","fechaSalida":"2026-12-06"}
+{"idCliente":1,"idHabitacion":41,"fechaEntrada":"2027-02-10","fechaSalida":"2027-02-13"}
 ```
 ```
-HTTP 422 Unprocessable Entity
+HTTP/1.1 422 Unprocessable Entity
 {"title":"Regla de negocio violada","status":422,
  "detail":"La habitación 101 ya está reservada en esas fechas."}
 ```
 
-Otros rechazos registrados:
+(Salida completa: `docs/evidencias/api-reserva-rechazada.txt`.)
+
+**Otra reserva rechazada (fechas invertidas)**
+
+```http
+POST /api/ReservaApi
+{"idCliente":1,"idHabitacion":41,"fechaEntrada":"2027-03-10","fechaSalida":"2027-03-08"}
+```
+```
+HTTP/1.1 422 Unprocessable Entity
+{"title":"Regla de negocio violada","status":422,
+ "detail":"La fecha de salida debe ser posterior a la fecha de entrada."}
+```
+
+(Salida completa: `docs/evidencias/api-reserva-rechazada-fechas.txt`.)
+
+Otros rechazos capturados en la misma ejecución:
 
 | Petición | Código | Motivo devuelto |
 |---|---|---|
-| Salida 2026-12-08 antes de entrada 2026-12-10 | 422 | “La fecha de salida debe ser posterior a la fecha de entrada.” |
-| Habitación 2 | 422 | “La habitación 102 no está disponible.” |
-| Cliente 99 | 422 | “El cliente 99 no existe.” |
-| `DELETE /api/ClienteApi/1` (tiene una reserva) | 409 | “No se puede eliminar al cliente Luis Paz: tiene 1 reserva(s).” |
+| Habitación 1502 (no disponible) | 422 | “La habitación 1502 no está disponible.” |
+| Cliente 99 (no existe) | 422 | “El cliente 99 no existe.” |
+| `DELETE /api/ClienteApi/1` (tiene reservas) | 409 | “No se puede eliminar al cliente Alisson García: tiene 3 reserva(s).” |
 | `POST /api/HabitacionApi` con `precioNoche: -80` | 400 | “El precio por noche debe ser mayor que cero.” |
+| `GET /api/ReservaApi/999` | 404 | Not Found |
 
-(Salida completa de las 55 llamadas a la API: `docs/evidencias/api-endpoints.txt`.)
+(Salida cruda de estas llamadas: `docs/evidencias/api-reglas-reserva.txt`; la batería histórica de 55 llamadas está en `docs/evidencias/api-endpoints.txt`.)
 
 ### 3.2 En la interfaz web (MVC)
 
@@ -136,6 +155,8 @@ ANTES   HotelManagement.BL  -> HotelManagement.DAL, HotelManagement.Entities
 DESPUÉS HotelManagement.BL  -> HotelManagement.Entities
         HotelManagement.DAL -> HotelManagement.BL, HotelManagement.Entities, EF Core
 ```
+
+Esa es exactamente la regla de una arquitectura orientada al dominio: el núcleo (entidades + casos de uso + puertos) no conoce la persistencia, y el adaptador (EF Core) depende de él. La prueba automática impide que la flecha se invierta de nuevo.
 
 ---
 

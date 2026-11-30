@@ -2,6 +2,8 @@
 
 Aplicación ASP.NET Core (.NET 10) con arquitectura por capas: web MVC + API REST, lógica de negocio, acceso a datos con Entity Framework Core y dominio.
 
+La solución está organizada como una **arquitectura orientada al dominio**: el modelo y las reglas del negocio viven en `HotelManagement.Entities`, los casos de uso y los contratos de persistencia en `HotelManagement.BL`, la persistencia con EF Core es un adaptador en `HotelManagement.DAL` y `HotelApp.W` compone las implementaciones. Las dependencias apuntan hacia el dominio; ningún proyecto de negocio referencia la base de datos.
+
 ## Entregas
 
 Repositorio de entrega: **https://github.com/jaydenhammerxx245-klkrd/Crown-Funcional**

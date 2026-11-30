@@ -1,0 +1,45 @@
+﻿===== POST reserva en habitacion no disponible (1502) =====
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json; charset=utf-8
+Date: Mon, 30 Nov 2026 18:49:26 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"title":"Regla de negocio violada","status":422,"detail":"La habitaci├│n 1502 no est├í disponible."}
+
+===== POST reserva con cliente inexistente (99) =====
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json; charset=utf-8
+Date: Mon, 30 Nov 2026 18:49:26 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"title":"Regla de negocio violada","status":422,"detail":"El cliente 99 no existe."}
+
+===== DELETE cliente 1 con reservas =====
+HTTP/1.1 409 Conflict
+Content-Type: application/json; charset=utf-8
+Date: Mon, 30 Nov 2026 18:49:26 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"title":"Regla de negocio violada","status":409,"detail":"No se puede eliminar al cliente Alisson Garc├¡a: tiene 3 reserva(s)."}
+
+===== POST habitacion con precio por noche negativo =====
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Mon, 30 Nov 2026 18:49:26 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"title":"Uno o m├ís datos no son v├ílidos.","status":400,"errors":{"PrecioNoche":["El precio por noche debe ser mayor que cero."]}}
+
+===== GET reserva inexistente (999) =====
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Mon, 30 Nov 2026 18:49:26 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Not Found","status":404,"traceId":"00-8135fb1397f122f33a4686856ae1d56e-03b9e3d2b59df5f0-00"}
+

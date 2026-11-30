@@ -1,0 +1,8 @@
+﻿HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Mon, 30 Nov 2026 18:49:05 GMT
+Server: Kestrel
+Location: http://localhost:5290/api/ReservaApi/5
+Transfer-Encoding: chunked
+
+{"idReserva":5,"idCliente":1,"idHabitacion":41,"fechaEntrada":"2027-02-10T00:00:00","fechaSalida":"2027-02-13T00:00:00","total":240.0,"huesped":null,"atendidoPor":null,"noches":3}

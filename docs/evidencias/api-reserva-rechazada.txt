@@ -1,0 +1,7 @@
+﻿HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json; charset=utf-8
+Date: Mon, 30 Nov 2026 18:49:05 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"title":"Regla de negocio violada","status":422,"detail":"La habitaci├│n 101 ya est├í reservada en esas fechas."}
