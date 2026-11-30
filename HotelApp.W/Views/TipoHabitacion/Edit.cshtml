@@ -1,0 +1,14 @@
+@model HotelManagement.Entities.TipoHabitacion
+@{
+    ViewData["Title"] = "Editar tipo de habitación";
+}
+
+<h2>Editar tipo de habitación</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="IdTipoHabitacion" />
+    <partial name="_Campos" model="Model" />
+
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>

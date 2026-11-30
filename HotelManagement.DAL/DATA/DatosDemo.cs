@@ -33,14 +33,13 @@ namespace HotelManagement.DAL.Seeding
             {
                 SembrarTipos(context);
 
-                 if (context.Builds.Any(b => Hoteles.Contains(b.Nombre)))
+                if (!context.Builds.Any(b => Hoteles.Contains(b.Nombre)))
                 {
-                    context.Database.CurrentTransaction!.Commit();
-                    return;
+                    var hoteles = CrearHoteles(context);
+                    CrearPisosYHabitaciones(context, hoteles);
                 }
 
-                var hoteles = CrearHoteles(context);
-                CrearPisosYHabitaciones(context, hoteles);
+                SembrarReservas(context);
 
                 context.SaveChanges();
                 context.Database.CurrentTransaction!.Commit();
@@ -111,6 +110,47 @@ namespace HotelManagement.DAL.Seeding
                             Estado = ultimoPiso ? EstadoHabitacion.Ocupada : EstadoHabitacion.Disponible,
                         });
                 }
+            }
+        }
+
+        private static void SembrarReservas(HotelDbContext context)
+        {
+            var ejemplos = new (string Huesped, string AtendidoPor, DateTime Entrada, DateTime Salida)[]
+            {
+                ("Alisson", "Hugo", new DateTime(2026, 12, 1), new DateTime(2026, 12, 4)),
+                ("Carla", "Paco", new DateTime(2026, 12, 5), new DateTime(2026, 12, 8)),
+                ("Camila", "Luis", new DateTime(2026, 12, 9), new DateTime(2026, 12, 12)),
+            };
+
+            if (!context.Clientes.Any())
+            {
+                context.Clientes.AddRange(
+                    new Cliente { Nombre = "Alisson", Apellido = "García", Cedula = "001-1111111-1", Telefono = "809-555-0301", Correo = "alisson@correo.com" },
+                    new Cliente { Nombre = "Carla", Apellido = "Ruiz", Cedula = "001-2222222-2", Telefono = "809-555-0302", Correo = "carla@correo.com" },
+                    new Cliente { Nombre = "Camila", Apellido = "Torres", Cedula = "001-3333333-3", Telefono = "809-555-0303", Correo = "camila@correo.com" });
+                context.SaveChanges();
+            }
+
+            var clientes = context.Clientes.OrderBy(c => c.IdCliente).Take(3).ToList();
+            var habitaciones = context.Habitaciones.OrderBy(h => h.IdHabitacion).Take(3).ToList();
+
+            for (var i = 0; i < ejemplos.Length; i++)
+            {
+                var (huesped, atendidoPor, entrada, salida) = ejemplos[i];
+                if (context.Reservas.Any(r => r.Huesped == huesped && r.AtendidoPor == atendidoPor))
+                    continue;
+
+                var precio = habitaciones.Count > i ? habitaciones[i].PrecioNoche : PrecioSimple;
+                context.Reservas.Add(new Reserva
+                {
+                    IdCliente = clientes.Count > i ? clientes[i].IdCliente : i + 1,
+                    IdHabitacion = habitaciones.Count > i ? habitaciones[i].IdHabitacion : i + 1,
+                    FechaEntrada = entrada,
+                    FechaSalida = salida,
+                    Total = (salida - entrada).Days * precio,
+                    Huesped = huesped,
+                    AtendidoPor = atendidoPor,
+                });
             }
         }
 

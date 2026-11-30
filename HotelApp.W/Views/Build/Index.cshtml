@@ -1,0 +1,54 @@
+﻿@model IEnumerable<HotelManagement.Entities.Build>
+@{
+    ViewData["Title"] = "Edificios";
+}
+
+<partial name="_Banner" model='new BannerViewModel("Edificios", "Bloques que forman el hotel y su cantidad de pisos.", "~/Imagenes/Hotel/web/piscina.jpg", "Nuevo edificio")' />
+
+@if (!Model.Any())
+{
+    <div class="hc-vacio">Todavía no hay edificios registrados.</div>
+}
+else
+{
+    <div class="hc-tabla table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Pisos</th>
+                    <th>Disponibilidad</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.IdBuild</td>
+                        <td class="fw-semibold">@item.Nombre</td>
+                        <td>@item.Descripcion</td>
+                        <td>@item.CantidadPisos</td>
+                        <td>
+                            @if (item.Descripcion.Contains("Disponible", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <span class="badge rounded-pill badge-disponible">Disponible</span>
+                            }
+                            else
+                            {
+                                <span class="badge rounded-pill badge-ocupada">No disponible</span>
+                            }
+                        </td>
+                        <td class="text-end hc-acciones">
+                            <a asp-action="Details" asp-route-id="@item.IdBuild" class="btn btn-outline-secondary">Ver</a>
+                            <a asp-action="Edit" asp-route-id="@item.IdBuild" class="btn btn-outline-primary">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@item.IdBuild" class="btn btn-outline-danger">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

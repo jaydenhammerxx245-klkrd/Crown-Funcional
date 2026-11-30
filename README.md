@@ -30,7 +30,7 @@ Las imágenes del hotel están en `HotelApp.W/wwwroot/Imagenes/Hotel/`; la inter
 | `HotelManagement.Tests` | Pruebas de reglas de negocio **sin base de datos** | BL, Entities |
 | `HotelManagement.IntegrationTests` | Compatibilidad del esquema y flujo con repositorios reales | DAL, BL, Entities |
 
-En el Explorador de soluciones los proyectos están agrupados en `/Presentacion/` (`HotelApp.W`), `/Dominio/` (Entities + BL), `/Infraestructura/` (DAL) y `/Pruebas/` (los dos proyectos de pruebas). Son carpetas virtuales de la solución: la capa de presentación real en disco es `HotelApp.W`.
+En el Explorador de soluciones los dos proyectos de pruebas están agrupados en `/Pruebas/`; el resto de proyectos aparece en la raíz de la solución. Son carpetas virtuales: la capa de presentación real en disco es `HotelApp.W`.
 
 El login demo lee `AdminCredentials` de `appsettings.json` (valores por defecto `admin` / `123456`). Se puede sobrescribir sin tocar código con la variable `AdminCredentials__Clave`.
 

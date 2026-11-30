@@ -1,0 +1,103 @@
+﻿@model IEnumerable<HotelManagement.Entities.Habitacion>
+@{
+    ViewData["Title"] = "Habitaciones";
+    var pisos = ViewBag.Pisos as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var hoteles = ViewBag.Hoteles as IEnumerable<HotelManagement.Entities.Build>
+                  ?? Enumerable.Empty<HotelManagement.Entities.Build>();
+}
+
+<partial name="_Banner" model='new BannerViewModel("Habitaciones", "Inventario de habitaciones, precios y disponibilidad para reservar.", "~/Imagenes/Hotel/web/habitacion-clasica.jpg", "Nueva habitación")' />
+
+@if (hoteles.Any())
+{
+    <h2 class="h5 mt-4 mb-3">Hoteles disponibles</h2>
+    <div class="hc-tabla table-responsive mb-4">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Hotel</th>
+                    <th>Pisos</th>
+                    <th>Habitaciones</th>
+                    <th>Disponibilidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var hotel in hoteles)
+                {
+                    var disponible = hotel.Descripcion.Contains("Disponible", StringComparison.OrdinalIgnoreCase);
+                    <tr>
+                        <td class="fw-semibold">@hotel.Nombre</td>
+                        <td>@hotel.CantidadPisos pisos</td>
+                        <td>@HotelManagement.Entities.TiposHabitacion.Simple y @HotelManagement.Entities.TiposHabitacion.Premium</td>
+                        <td>
+                            @if (disponible)
+                            {
+                                <span class="badge rounded-pill badge-disponible">Disponible</span>
+                            }
+                            else
+                            {
+                                <span class="badge rounded-pill badge-ocupada">No disponible</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="hc-vacio">Todavía no hay habitaciones registradas.</div>
+}
+else
+{
+    <div class="hc-tabla table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Número</th>
+                    <th>Tipo</th>
+                    <th>Hotel · piso</th>
+                    <th>Capacidad</th>
+                    <th class="text-end">Precio / noche</th>
+                    <th class="text-end">Precio de lista</th>
+                    <th>Estado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@item.Numero</td>
+                        <td>
+                            <span class="badge rounded-pill text-bg-light">
+                                @(item.Tipo == HotelManagement.Entities.TipoHabitacionValor.SinDefinir ? "—" : item.Tipo.ToString())
+                            </span>
+                        </td>
+                        <td>@(pisos.ContainsKey(item.IdPiso) ? pisos[item.IdPiso] : $"Piso {item.IdPiso}")</td>
+                        <td>@item.Capacidad personas</td>
+                        <td class="text-end">RD$ @item.PrecioNoche.ToString("N2")</td>
+                        <td class="text-end">RD$ @item.Precio.ToString("N2")</td>
+                        <td>
+                            @if (item.Disponible)
+                            {
+                                <span class="badge rounded-pill badge-disponible">Disponible</span>
+                            }
+                            else
+                            {
+                                <span class="badge rounded-pill badge-ocupada">No disponible</span>
+                            }
+                        </td>
+                        <td class="text-end hc-acciones">
+                            <a asp-action="Details" asp-route-id="@item.IdHabitacion" class="btn btn-outline-secondary">Ver</a>
+                            <a asp-action="Edit" asp-route-id="@item.IdHabitacion" class="btn btn-outline-primary">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@item.IdHabitacion" class="btn btn-outline-danger">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

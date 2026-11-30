@@ -27,6 +27,14 @@ namespace HotelManagement.Entities
 
         public decimal Total { get; set; }
 
+        [Display(Name = "Huésped")]
+        [StringLength(120, ErrorMessage = "El nombre del huésped no puede superar los 120 caracteres.")]
+        public string? Huesped { get; set; }
+
+        [Display(Name = "Persona que atendió la reserva")]
+        [StringLength(120, ErrorMessage = "El nombre de la persona no puede superar los 120 caracteres.")]
+        public string? AtendidoPor { get; set; }
+
         // ----- Reglas de negocio propias de la reserva -----
         // No dependen de ninguna base de datos: se pueden probar con objetos en memoria.
 

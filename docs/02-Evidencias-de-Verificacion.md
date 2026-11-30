@@ -1,7 +1,7 @@
 # Práctica de refactorización — Evidencias de verificación
 
 **Sistema de Gestión de Reservas de Hoteles (Hotel Crown)**
-Rama: `refactor/capa-api-y-desacoplamiento` · Entorno: .NET SDK 10.0.400, Windows 10 (sin SQL Server instalado)
+Rama: `refactor/capa-api-y-desacoplamiento` · Entorno: .NET SDK 10.0.401, Windows (sin SQL Server instalado)
 
 Los archivos de salida completos están en `docs/evidencias/`.
 
@@ -28,13 +28,13 @@ dotnet test "Gestion del Hotel Crown.slnx"
 ```
 
 ```
-Passed!  - Failed: 0, Passed: 49, Skipped: 0, Total: 49 - HotelManagement.Tests.dll
+Passed!  - Failed: 0, Passed: 51, Skipped: 0, Total: 51 - HotelManagement.Tests.dll
 Passed!  - Failed: 0, Passed: 16, Skipped: 0, Total: 16 - HotelManagement.IntegrationTests.dll
 ```
 
-**65 pruebas, 0 fallos.** Lista completa con el nombre de cada prueba: `docs/evidencias/pruebas.txt`.
+**67 pruebas, 0 fallos.** Lista completa con el nombre de cada prueba: `docs/evidencias/pruebas.txt`.
 
-### 2.1 Pruebas sin base de datos (`HotelManagement.Tests`, 49)
+### 2.1 Pruebas sin base de datos (`HotelManagement.Tests`, 51)
 
 | Clase | Pruebas | Qué demuestra |
 |---|---|---|
@@ -43,6 +43,8 @@ Passed!  - Failed: 0, Passed: 16, Skipped: 0, Total: 16 - HotelManagement.Integr
 | `ValidacionEntidadesTests` | 9 | Validaciones declaradas en las entidades: campos obligatorios, correo, capacidad, precio, piso, salario, clave. |
 | `ServiciosCrudTests` | 4 | `ClienteBL` y `HabitacionBL`: CRUD y la regla que impide borrar con reservas. |
 | `ArquitecturaTests` | 6 | BL y Entities no referencian la DAL, EF ni SqlClient (en los ensamblados **y** en los `.csproj`), y ningún controlador usa la base de datos directamente. |
+| `TipoHabitacionTests` | 1 | Catálogo de tipos de habitación: valores válidos y conversión al guardar. |
+| `DashboardBLTests` | 1 | Indicadores del panel de inicio calculados a partir de los repositorios. |
 
 ### 2.2 Pruebas de integración (`HotelManagement.IntegrationTests`, 16)
 
@@ -125,7 +127,7 @@ La reserva válida sí queda registrada, con el total calculado por el sistema (
 1. **Por referencias de proyecto.** `HotelManagement.Tests.csproj` solo referencia `HotelManagement.BL` y `HotelManagement.Entities`. No referencia la DAL ni ningún paquete de Entity Framework, así que **no puede** abrir una base de datos (ver `docs/evidencias/dependencias-proyectos.txt`).
 2. **Por sustitución.** Las pruebas crean `ReservaBL`, `ClienteBL` y `HabitacionBL` con repositorios falsos en memoria (`Fakes/RepositoriosEnMemoria.cs`) que implementan las interfaces `IReservaRepositorio`, `IHabitacionRepositorio` e `IClienteRepositorio`. Esto solo es posible porque esas interfaces ahora pertenecen al negocio.
 3. **Por prueba automática de arquitectura.** `ArquitecturaTests` falla si BL o Entities referencian `HotelManagement.DAL`, `Microsoft.EntityFrameworkCore*` o `Microsoft.Data.SqlClient`, tanto en el ensamblado compilado como en el archivo `.csproj`.
-4. **Por entorno.** Las 49 pruebas terminan en unos 0,1–0,2 s en un equipo que **no tiene SQL Server instalado**.
+4. **Por entorno.** Las 51 pruebas terminan en unos 0,1–0,2 s en un equipo que **no tiene SQL Server instalado**.
 
 Comparación de dependencias:
 
@@ -140,12 +142,14 @@ DESPUÉS HotelManagement.BL  -> HotelManagement.Entities
 ## 5. Cómo se verificó la compatibilidad con el esquema actual
 
 1. **Línea base.** El código original del equipo (`f213dc3`) no podía generar un esquema: EF no encontraba las claves primarias (`IdCliente`, `IdReserva`…) y fallaba al construir el modelo. El primer commit de esta rama (`f107cb3`) solo declaró esas claves y la precisión de los decimales (`decimal(18,2)`, que es además el valor por defecto de SQL Server), **sin cambiar tablas ni columnas**. Desde ese commit se generó, con `HotelDbContext.Database.GenerateCreateScript()` y el proveedor SQL Server, el script `CREATE TABLE` completo, guardado en `HotelManagement.IntegrationTests/Esquema/EsquemaSqlServer_AntesDelRefactor.sql`.
-2. **Comparación automática.** `EsquemaSqlServer_EsIdenticoAlDeAntesDelRefactor` genera el mismo script con el código actual y exige que sea **idéntico, línea por línea**. Pasa, incluso tras agregar las validaciones (`[Required]`, `[Range]`, `[EmailAddress]`), que no alteran el esquema.
+2. **Comparación automática.** `EsquemaSqlServer_EsIdenticoAlDeAntesDelRefactor` genera el mismo script con el código actual y exige que sea **idéntico línea por línea** al de la línea base, quitando únicamente las adiciones posteriores al refactor: las columnas opcionales `Huesped` y `AtendidoPor` de `Reservas` y la tabla independiente `TipoHabitacion`. Ninguna tabla o columna original se renombró, eliminó o cambió de tipo. La prueba pasa.
 3. **La prueba sí detecta cambios.** Se cambió temporalmente `ToTable("Reservas")` por `ToTable("Reserva")`: las dos pruebas de esquema fallaron (`Failed: 2`). Se revirtió el cambio.
-4. **Flujo con repositorios reales.** `FlujoReservaConBaseDeDatosTests` y `ApiHttpTests` crean las tablas con ese mismo modelo en SQLite y ejecutan el flujo completo.
-5. **Alcance.** La comparación se hace sobre el script SQL Server que EF genera a partir del modelo; no se ejecutó contra un servidor SQL Server real porque el equipo de pruebas no lo tiene. Como EF usa ese mismo modelo para leer y escribir, un script idéntico garantiza que las consultas siguen apuntando a las mismas tablas y columnas.
+4. **Columnas originales verificadas una a una.** `TablaReservas_ConservaSusColumnas` comprueba que `IdReserva`, `IdCliente`, `IdHabitacion`, `FechaEntrada`, `FechaSalida` y `Total` siguen existiendo con el mismo tipo; que las dos columnas nuevas son `NULL` (compatibles con filas existentes) y que las reglas de dominio (`Noches`, `SeSolapaCon`…) no generan columnas.
+5. **Base de datos ya creada.** `HotelDbContext.AsegurarColumnasReserva()` agrega `Huesped` y `AtendidoPor` a una base existente con `ALTER TABLE`, sin recrearla ni borrar datos (SQLite y SQL Server).
+6. **Flujo con repositorios reales.** `FlujoReservaConBaseDeDatosTests` y `ApiHttpTests` crean las tablas con ese mismo modelo en SQLite y ejecutan el flujo completo.
+7. **Alcance.** La comparación se hace sobre el script SQL Server que EF genera a partir del modelo; no se ejecutó contra un servidor SQL Server real porque el equipo de pruebas no lo tiene. Como EF usa ese mismo modelo para leer y escribir, un script idéntico en lo original garantiza que las consultas siguen apuntando a las mismas tablas y columnas.
 
-Tabla de reservas (sin cambios):
+Tabla de reservas (las dos últimas columnas son adiciones posteriores, opcionales):
 
 ```sql
 CREATE TABLE [Reservas] (
@@ -155,6 +159,8 @@ CREATE TABLE [Reservas] (
     [FechaEntrada] datetime2 NOT NULL,
     [FechaSalida] datetime2 NOT NULL,
     [Total] decimal(18,2) NOT NULL,
+    [Huesped] nvarchar(120) NULL,
+    [AtendidoPor] nvarchar(120) NULL,
     CONSTRAINT [PK_Reservas] PRIMARY KEY ([IdReserva])
 );
 ```

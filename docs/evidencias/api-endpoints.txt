@@ -1,0 +1,312 @@
+Evidencia de los endpoints de la API - generada con docs/demo-api.ps1 el 2026-11-24 00:15 sobre una base de datos vacía.
+
+Demostración de la API de Hotel Crown -> http://localhost:5280/api
+
+== Build: crear
+POST /api/BuildApi
+Cuerpo: {"nombre":"Torre A","descripcion":"Edificio principal","cantidadPisos":5}
+HTTP 201
+{"idBuild":1,"nombre":"Torre A","descripcion":"Edificio principal","cantidadPisos":5}
+
+== Build: listar
+GET /api/BuildApi
+HTTP 200
+[{"idBuild":1,"nombre":"Torre A","descripcion":"Edificio principal","cantidadPisos":5}]
+
+== Build: obtener por id
+GET /api/BuildApi/1
+HTTP 200
+{"idBuild":1,"nombre":"Torre A","descripcion":"Edificio principal","cantidadPisos":5}
+
+== Build: actualizar
+PUT /api/BuildApi/1
+Cuerpo: {"idBuild":1,"nombre":"Torre A","descripcion":"Remodelado","cantidadPisos":6}
+HTTP 200
+{"idBuild":1,"nombre":"Torre A","descripcion":"Remodelado","cantidadPisos":6}
+
+== Build: id inexistente -> 404
+GET /api/BuildApi/99
+HTTP 404
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Not Found","status":404,"traceId":"00-26a6ea23ccdeaf72520e5480ca8f88e5-455ec0b0a6b87f75-00"}
+
+== Build: id distinto -> 400
+PUT /api/BuildApi/1
+Cuerpo: {"idBuild":2,"nombre":"X","descripcion":"X","cantidadPisos":1}
+HTTP 400
+{"mensaje":"El id de la URL no coincide con el del cuerpo."}
+
+== Build: crear temporal
+POST /api/BuildApi
+Cuerpo: {"nombre":"Temporal","descripcion":"Para borrar","cantidadPisos":1}
+HTTP 201
+{"idBuild":2,"nombre":"Temporal","descripcion":"Para borrar","cantidadPisos":1}
+
+== Build: eliminar -> 204
+DELETE /api/BuildApi/2
+HTTP 204
+
+== Piso: crear
+POST /api/PisoApi
+Cuerpo: {"numeroPiso":1,"idBuild":1,"nombre":"Primer piso"}
+HTTP 201
+{"idPiso":1,"numeroPiso":1,"idBuild":1,"nombre":"Primer piso"}
+
+== Piso: listar
+GET /api/PisoApi
+HTTP 200
+[{"idPiso":1,"numeroPiso":1,"idBuild":1,"nombre":"Primer piso"}]
+
+== Piso: obtener por id
+GET /api/PisoApi/1
+HTTP 200
+{"idPiso":1,"numeroPiso":1,"idBuild":1,"nombre":"Primer piso"}
+
+== Piso: actualizar
+PUT /api/PisoApi/1
+Cuerpo: {"idPiso":1,"numeroPiso":1,"idBuild":1,"nombre":"Planta baja"}
+HTTP 200
+{"idPiso":1,"numeroPiso":1,"idBuild":1,"nombre":"Planta baja"}
+
+== Piso: eliminar inexistente -> 404
+DELETE /api/PisoApi/99
+HTTP 404
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Not Found","status":404,"traceId":"00-3bb873a13e93385960a8ec2c93910a0c-cbd0d33c3ab48e6d-00"}
+
+== Piso: crear temporal
+POST /api/PisoApi
+Cuerpo: {"numeroPiso":2,"idBuild":1,"nombre":"Temporal"}
+HTTP 201
+{"idPiso":2,"numeroPiso":2,"idBuild":1,"nombre":"Temporal"}
+
+== Piso: eliminar -> 204
+DELETE /api/PisoApi/2
+HTTP 204
+
+== Cliente: crear
+POST /api/ClienteApi
+Cuerpo: {"nombre":"Luis","apellido":"Paz","cedula":"001-0000001-1","telefono":"809-555-0101","correo":"luis@example.com"}
+HTTP 201
+{"idCliente":1,"nombre":"Luis","apellido":"Paz","cedula":"001-0000001-1","telefono":"809-555-0101","correo":"luis@example.com"}
+
+== Cliente: listar
+GET /api/ClienteApi
+HTTP 200
+[{"idCliente":1,"nombre":"Luis","apellido":"Paz","cedula":"001-0000001-1","telefono":"809-555-0101","correo":"luis@example.com"}]
+
+== Cliente: obtener por id
+GET /api/ClienteApi/1
+HTTP 200
+{"idCliente":1,"nombre":"Luis","apellido":"Paz","cedula":"001-0000001-1","telefono":"809-555-0101","correo":"luis@example.com"}
+
+== Cliente: actualizar
+PUT /api/ClienteApi/1
+Cuerpo: {"idCliente":1,"nombre":"Luis","apellido":"Paz","cedula":"001-0000001-1","telefono":"809-555-0199","correo":"luis@example.com"}
+HTTP 200
+{"idCliente":1,"nombre":"Luis","apellido":"Paz","cedula":"001-0000001-1","telefono":"809-555-0199","correo":"luis@example.com"}
+
+== Cliente: eliminar inexistente -> 404
+DELETE /api/ClienteApi/99
+HTTP 404
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Not Found","status":404,"traceId":"00-8f6292a34a7ed97ada667bc7dec8e9bf-8a5a45bdba47a32f-00"}
+
+== Cliente: datos obligatorios faltantes -> 400
+POST /api/ClienteApi
+Cuerpo: {}
+HTTP 400
+{"title":"Uno o más datos no son válidos.","status":400,"errors":{"Cedula":["La cédula es obligatoria."],"Correo":["El correo es obligatorio.","El correo no tiene un formato válido."],"Nombre":["El nombre es obligatorio."],"Apellido":["El apellido es obligatorio."],"Telefono":["El teléfono es obligatorio."]}}
+
+== Cliente: crear temporal
+POST /api/ClienteApi
+Cuerpo: {"nombre":"Temporal","apellido":"X","cedula":"9","telefono":"9","correo":"temporal@example.com"}
+HTTP 201
+{"idCliente":2,"nombre":"Temporal","apellido":"X","cedula":"9","telefono":"9","correo":"temporal@example.com"}
+
+== Cliente: eliminar -> 204
+DELETE /api/ClienteApi/2
+HTTP 204
+
+== Empleado: crear
+POST /api/EmpleadoApi
+Cuerpo: {"nombre":"Eva","apellido":"Ruiz","cedula":"002","telefono":"809-555-0202","cargo":"Recepcionista","salario":35000,"correo":"eva@example.com"}
+HTTP 201
+{"idEmpleado":1,"nombre":"Eva","apellido":"Ruiz","cedula":"002","telefono":"809-555-0202","cargo":"Recepcionista","salario":35000,"correo":"eva@example.com"}
+
+== Empleado: listar
+GET /api/EmpleadoApi
+HTTP 200
+[{"idEmpleado":1,"nombre":"Eva","apellido":"Ruiz","cedula":"002","telefono":"809-555-0202","cargo":"Recepcionista","salario":35000.0,"correo":"eva@example.com"}]
+
+== Empleado: obtener por id
+GET /api/EmpleadoApi/1
+HTTP 200
+{"idEmpleado":1,"nombre":"Eva","apellido":"Ruiz","cedula":"002","telefono":"809-555-0202","cargo":"Recepcionista","salario":35000.0,"correo":"eva@example.com"}
+
+== Empleado: actualizar
+PUT /api/EmpleadoApi/1
+Cuerpo: {"idEmpleado":1,"nombre":"Eva","apellido":"Ruiz","cedula":"002","telefono":"809-555-0202","cargo":"Gerente","salario":55000,"correo":"eva@example.com"}
+HTTP 200
+{"idEmpleado":1,"nombre":"Eva","apellido":"Ruiz","cedula":"002","telefono":"809-555-0202","cargo":"Gerente","salario":55000,"correo":"eva@example.com"}
+
+== Empleado: crear temporal
+POST /api/EmpleadoApi
+Cuerpo: {"nombre":"Temporal","apellido":"X","cedula":"9","telefono":"9","cargo":"X","salario":1,"correo":"x@example.com"}
+HTTP 201
+{"idEmpleado":2,"nombre":"Temporal","apellido":"X","cedula":"9","telefono":"9","cargo":"X","salario":1,"correo":"x@example.com"}
+
+== Empleado: eliminar -> 204
+DELETE /api/EmpleadoApi/2
+HTTP 204
+
+== Habitación: crear 101 (disponible)
+POST /api/HabitacionApi
+Cuerpo: {"numero":"101","capacidad":2,"precioNoche":80,"disponible":true,"idPiso":1,"precio":80,"tipo":"Doble","estado":"Libre"}
+HTTP 201
+{"idHabitacion":1,"numero":"101","capacidad":2,"precioNoche":80,"disponible":true,"idPiso":1,"precio":80,"tipo":"Doble","estado":"Libre"}
+
+== Habitación: crear 102 (no disponible)
+POST /api/HabitacionApi
+Cuerpo: {"numero":"102","capacidad":4,"precioNoche":120,"disponible":false,"idPiso":1,"precio":120,"tipo":"Suite","estado":"Mantenimiento"}
+HTTP 201
+{"idHabitacion":2,"numero":"102","capacidad":4,"precioNoche":120,"disponible":false,"idPiso":1,"precio":120,"tipo":"Suite","estado":"Mantenimiento"}
+
+== Habitación: listar
+GET /api/HabitacionApi
+HTTP 200
+[{"idHabitacion":1,"numero":"101","capacidad":2,"precioNoche":80.0,"disponible":true,"idPiso":1,"precio":80.0,"tipo":"Doble","estado":"Libre"},{"idHabitacion":2,"numero":"102","capacidad":4,"precioNoche":120.0,"disponible":false,"idPiso":1,"precio":120.0,"tipo":"Suite","estado":"Mantenimiento"}]
+
+== Habitación: obtener por id
+GET /api/HabitacionApi/1
+HTTP 200
+{"idHabitacion":1,"numero":"101","capacidad":2,"precioNoche":80.0,"disponible":true,"idPiso":1,"precio":80.0,"tipo":"Doble","estado":"Libre"}
+
+== Habitación: actualizar
+PUT /api/HabitacionApi/1
+Cuerpo: {"idHabitacion":1,"numero":"101","capacidad":3,"precioNoche":80,"disponible":true,"idPiso":1,"precio":80,"tipo":"Triple","estado":"Libre"}
+HTTP 200
+{"idHabitacion":1,"numero":"101","capacidad":3,"precioNoche":80,"disponible":true,"idPiso":1,"precio":80,"tipo":"Triple","estado":"Libre"}
+
+== Habitación: eliminar inexistente -> 404
+DELETE /api/HabitacionApi/99
+HTTP 404
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Not Found","status":404,"traceId":"00-c349b086de23320baa7cf597cd2a2000-d935b0b812f7cd59-00"}
+
+== Habitación: precio negativo -> 400
+POST /api/HabitacionApi
+Cuerpo: {"numero":"999","capacidad":2,"precioNoche":-80,"disponible":true,"idPiso":1}
+HTTP 400
+{"title":"Uno o más datos no son válidos.","status":400,"errors":{"PrecioNoche":["El precio por noche debe ser mayor que cero."]}}
+
+== Habitación: crear temporal
+POST /api/HabitacionApi
+Cuerpo: {"numero":"103","capacidad":1,"precioNoche":50,"disponible":true,"idPiso":1,"precio":50,"tipo":"Sencilla","estado":"Libre"}
+HTTP 201
+{"idHabitacion":3,"numero":"103","capacidad":1,"precioNoche":50,"disponible":true,"idPiso":1,"precio":50,"tipo":"Sencilla","estado":"Libre"}
+
+== Habitación: eliminar -> 204
+DELETE /api/HabitacionApi/3
+HTTP 204
+
+== Usuario: crear
+POST /api/UsuarioApi
+Cuerpo: {"nombreUsuario":"admin","clave":"S3creta!","rol":"Administrador"}
+HTTP 201
+{"idUsuario":1,"nombreUsuario":"admin","rol":"Administrador"}
+
+== Usuario: listar (sin clave)
+GET /api/UsuarioApi
+HTTP 200
+[{"idUsuario":1,"nombreUsuario":"admin","rol":"Administrador"}]
+
+== Usuario: obtener por id
+GET /api/UsuarioApi/1
+HTTP 200
+{"idUsuario":1,"nombreUsuario":"admin","rol":"Administrador"}
+
+== Usuario: actualizar
+PUT /api/UsuarioApi/1
+Cuerpo: {"idUsuario":1,"nombreUsuario":"admin","clave":"Nueva!","rol":"Supervisor"}
+HTTP 200
+{"idUsuario":1,"nombreUsuario":"admin","rol":"Supervisor"}
+
+== Usuario: eliminar inexistente -> 404
+DELETE /api/UsuarioApi/99
+HTTP 404
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Not Found","status":404,"traceId":"00-8fd6435c11d6210c4d4cd86f91753ad7-d6e733d03fc4826c-00"}
+
+== Usuario: crear temporal
+POST /api/UsuarioApi
+Cuerpo: {"nombreUsuario":"temporal","clave":"x","rol":"Invitado"}
+HTTP 201
+{"idUsuario":2,"nombreUsuario":"temporal","rol":"Invitado"}
+
+== Usuario: eliminar -> 204
+DELETE /api/UsuarioApi/2
+HTTP 204
+
+== Reserva EXITOSA (3 noches x 80 = 240)
+POST /api/ReservaApi
+Cuerpo: {"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-01","fechaSalida":"2026-12-04"}
+HTTP 201
+{"idReserva":1,"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-01T00:00:00","fechaSalida":"2026-12-04T00:00:00","total":240.0,"noches":3}
+
+== Reserva RECHAZADA: fechas se solapan -> 422
+POST /api/ReservaApi
+Cuerpo: {"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-03","fechaSalida":"2026-12-06"}
+HTTP 422
+{"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"Regla de negocio violada","status":422,"detail":"La habitación 101 ya está reservada en esas fechas.","traceId":"00-565aaec81d8b04d79b51e3821e513a00-25de8cc8f1919d65-00"}
+
+== Reserva RECHAZADA: salida antes de entrada
+POST /api/ReservaApi
+Cuerpo: {"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-10","fechaSalida":"2026-12-08"}
+HTTP 422
+{"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"Regla de negocio violada","status":422,"detail":"La fecha de salida debe ser posterior a la fecha de entrada.","traceId":"00-d4c470b82ce91a617c6043d526cbea4c-2edff4baf79af66b-00"}
+
+== Reserva RECHAZADA: habitación no disponible
+POST /api/ReservaApi
+Cuerpo: {"idCliente":1,"idHabitacion":2,"fechaEntrada":"2026-12-10","fechaSalida":"2026-12-12"}
+HTTP 422
+{"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"Regla de negocio violada","status":422,"detail":"La habitación 102 no está disponible.","traceId":"00-b1e72b0fe722a4aa05083a612c0cdfa2-19877728282143e0-00"}
+
+== Reserva RECHAZADA: cliente inexistente
+POST /api/ReservaApi
+Cuerpo: {"idCliente":99,"idHabitacion":1,"fechaEntrada":"2026-12-10","fechaSalida":"2026-12-12"}
+HTTP 422
+{"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"Regla de negocio violada","status":422,"detail":"El cliente 99 no existe.","traceId":"00-5ed928b5db683e587183b56a050eb3e4-9ab6748d240d81e8-00"}
+
+== Cliente con reservas: no se puede eliminar -> 409
+DELETE /api/ClienteApi/1
+HTTP 409
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.10","title":"Regla de negocio violada","status":409,"detail":"No se puede eliminar al cliente Luis Paz: tiene 1 reserva(s).","traceId":"00-82fc6faa442e4ce643f04090669eede2-e4cd7eb47dd4b837-00"}
+
+== Habitación con reservas: no se puede eliminar -> 409
+DELETE /api/HabitacionApi/1
+HTTP 409
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.10","title":"Regla de negocio violada","status":409,"detail":"No se puede eliminar la habitación 101: tiene 1 reserva(s).","traceId":"00-7308e965fb68d76c0a0b39d195f416dc-568c6347582abd69-00"}
+
+== Reserva: listar
+GET /api/ReservaApi
+HTTP 200
+[{"idReserva":1,"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-01T00:00:00","fechaSalida":"2026-12-04T00:00:00","total":240.0,"noches":3}]
+
+== Reserva: obtener por id
+GET /api/ReservaApi/1
+HTTP 200
+{"idReserva":1,"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-01T00:00:00","fechaSalida":"2026-12-04T00:00:00","total":240.0,"noches":3}
+
+== Reserva: actualizar (total -> 400)
+PUT /api/ReservaApi/1
+Cuerpo: {"idReserva":1,"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-01","fechaSalida":"2026-12-06"}
+HTTP 200
+{"idReserva":1,"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-01T00:00:00","fechaSalida":"2026-12-06T00:00:00","total":400.0,"noches":5}
+
+== Reserva: crear otra para borrar
+POST /api/ReservaApi
+Cuerpo: {"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-20","fechaSalida":"2026-12-22"}
+HTTP 201
+{"idReserva":2,"idCliente":1,"idHabitacion":1,"fechaEntrada":"2026-12-20T00:00:00","fechaSalida":"2026-12-22T00:00:00","total":160.0,"noches":2}
+
+== Reserva: eliminar -> 204
+DELETE /api/ReservaApi/2
+HTTP 204
+
+Demostración terminada. Los datos quedan guardados (puede verlos en la web).

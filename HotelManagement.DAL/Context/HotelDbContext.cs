@@ -63,5 +63,53 @@ namespace HotelManagement.DAL.Context
                 .Property(h => h.Estado)
                 .HasConversion(new EstadoHabitacionConverter());
         }
+
+        /// <summary>
+        /// El proyecto no usa migraciones: EnsureCreated solo crea las tablas cuando no existen.
+        /// Este método añade las columnas nuevas de Reservas a una base de datos ya creada.
+        /// </summary>
+        public void AsegurarColumnasReserva()
+        {
+            var esSqlite = Database.ProviderName?.Contains("Sqlite", StringComparison.OrdinalIgnoreCase) == true;
+            var conexion = Database.GetDbConnection();
+            if (conexion.State != System.Data.ConnectionState.Open)
+                conexion.Open();
+
+            using var comando = conexion.CreateCommand();
+            foreach (var nombre in new[] { "Huesped", "AtendidoPor" })
+            {
+                if (ExisteColumnaReserva(comando, nombre, esSqlite))
+                    continue;
+
+                comando.CommandText = esSqlite
+                    ? $"ALTER TABLE Reservas ADD COLUMN {nombre} TEXT NULL;"
+                    : $"ALTER TABLE dbo.Reservas ADD {nombre} NVARCHAR(120) NULL;";
+                comando.ExecuteNonQuery();
+            }
+        }
+
+        private static bool ExisteColumnaReserva(System.Data.Common.DbCommand comando, string nombre, bool esSqlite)
+        {
+            if (esSqlite)
+            {
+                comando.CommandText = "PRAGMA table_info('Reservas');";
+                using var lector = comando.ExecuteReader();
+                while (lector.Read())
+                {
+                    if (string.Equals(lector["name"]?.ToString(), nombre, StringComparison.OrdinalIgnoreCase))
+                        return true;
+                }
+                return false;
+            }
+
+            comando.CommandText = "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Reservas' AND COLUMN_NAME = @nombre;";
+            var parametro = comando.CreateParameter();
+            parametro.ParameterName = "@nombre";
+            parametro.Value = nombre;
+            comando.Parameters.Add(parametro);
+            var total = Convert.ToInt32(comando.ExecuteScalar());
+            comando.Parameters.Clear();
+            return total > 0;
+        }
     }
 }

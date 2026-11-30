@@ -1,0 +1,60 @@
+﻿@model HotelManagement.Entities.Habitacion
+
+<h2>Detalle de la Habitación</h2>
+
+<div class="card">
+    <div class="card-body">
+
+        <p>
+            <strong>ID:</strong>
+            @Model.IdHabitacion
+        </p>
+
+        <p>
+            <strong>Número:</strong>
+            @Model.Numero
+        </p>
+
+        <p>
+            <strong>Capacidad:</strong>
+            @Model.Capacidad
+        </p>
+
+        <p>
+            <strong>Precio por Noche:</strong>
+            @Model.PrecioNoche
+        </p>
+
+        <p>
+            <strong>Piso (id):</strong>
+            @Model.IdPiso
+        </p>
+
+        <p>
+            <strong>Tipo:</strong>
+            @(Model.Tipo == HotelManagement.Entities.TipoHabitacionValor.SinDefinir ? "—" : Model.Tipo.ToString())
+        </p>
+
+        <p>
+            <strong>Estado:</strong>
+            @(Model.Estado == HotelManagement.Entities.EstadoHabitacion.SinDefinir ? "—" : Model.Estado.ToString())
+        </p>
+
+        <p>
+            <strong>Precio de lista:</strong>
+            @Model.Precio
+        </p>
+
+        <p>
+            <strong>Disponible:</strong>
+            @(Model.Disponible ? "Sí" : "No")
+        </p>
+
+    </div>
+</div>
+
+<br />
+
+<a asp-action="Index" class="btn btn-secondary">
+    Volver
+</a>

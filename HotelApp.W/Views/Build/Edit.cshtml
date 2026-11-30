@@ -1,0 +1,15 @@
+﻿@model HotelManagement.Entities.Build
+
+@{
+    ViewData["Title"] = "Editar Bloque";
+}
+
+<h2>Editar Bloque</h2>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="IdBuild" />
+    <partial name="_Campos" model="Model" />
+
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>

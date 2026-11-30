@@ -1,0 +1,18 @@
+@model HotelManagement.Entities.TipoHabitacion
+@{
+    ViewData["Title"] = "Detalle del tipo de habitación";
+}
+
+<h2>Detalle del tipo de habitación</h2>
+
+<div class="card">
+    <div class="card-header">Información del tipo</div>
+    <div class="card-body">
+        <p><strong>ID:</strong> @Model.IdTipoHabitacion</p>
+        <p><strong>Nombre:</strong> @Model.Nombre</p>
+        <p><strong>Descripción:</strong> @Model.Descripcion</p>
+    </div>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.IdTipoHabitacion" class="btn btn-warning mt-3">Editar</a>
+<a asp-action="Index" class="btn btn-secondary mt-3">Volver</a>

@@ -1,0 +1,14 @@
+﻿@model HotelManagement.Entities.Build
+
+@{
+    ViewData["Title"] = "Crear Bloque";
+}
+
+<h2>Crear Bloque</h2>
+
+<form asp-action="Create">
+    <partial name="_Campos" model="Model" />
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>

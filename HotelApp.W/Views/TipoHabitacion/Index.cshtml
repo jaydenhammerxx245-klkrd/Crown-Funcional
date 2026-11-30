@@ -1,0 +1,41 @@
+@model IEnumerable<HotelManagement.Entities.TipoHabitacion>
+@{
+    ViewData["Title"] = "Tipos de habitación";
+}
+
+<partial name="_Banner" model='new BannerViewModel("Tipos de habitación", "Catálogo de tipologías disponibles para las habitaciones.", null, "Nuevo tipo")' />
+
+@if (!Model.Any())
+{
+    <div class="hc-vacio">Todavía no hay tipos de habitación registrados.</div>
+}
+else
+{
+    <div class="hc-tabla table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.IdTipoHabitacion</td>
+                        <td class="fw-semibold">@item.Nombre</td>
+                        <td>@item.Descripcion</td>
+                        <td class="text-end hc-acciones">
+                            <a asp-action="Details" asp-route-id="@item.IdTipoHabitacion" class="btn btn-outline-secondary">Ver</a>
+                            <a asp-action="Edit" asp-route-id="@item.IdTipoHabitacion" class="btn btn-outline-primary">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@item.IdTipoHabitacion" class="btn btn-outline-danger">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

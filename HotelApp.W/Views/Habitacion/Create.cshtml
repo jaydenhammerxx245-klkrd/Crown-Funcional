@@ -1,0 +1,20 @@
+﻿@model HotelManagement.Entities.Habitacion
+@{
+    ViewData["Title"] = "Crear Habitación";
+}
+
+<h2>Crear Habitación</h2>
+
+<form asp-action="Create">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <partial name="_Campos" model="Model" />
+
+    <button type="submit" class="btn btn-success">
+        Guardar
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+</form>
