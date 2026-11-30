@@ -25,7 +25,7 @@
 
 | Criterio | Puntos | Sección de este documento |
 |---|---|---|
-| **Diagnóstico**: acoplamiento negocio–persistencia con ejemplos concretos y diagrama de dependencias actuales | 2.5 | §2 completo (hallazgos 2.2 a–e, tabla 2.3, diagrama 2.4) |
+| **Diagnóstico**: acoplamiento negocio–persistencia con ejemplos concretos y diagrama de dependencias actuales | 2.5 | §2 (hallazgos 2.2 a–e, diagrama 2.3, tabla de impacto en §1) |
 | **Propuesta**: justificación frente a alternativas y dependencias después del cambio | 2.5 | §3 (alternativas A–E), §4.1–4.4 y diagrama 4.4 |
 | **Implementación**: resuelve el acoplamiento y permite probar reglas sin base de datos | 3 | §4.2–4.6 (código y pruebas) |
 | **Verificación**: compilación, pruebas, reserva aceptada y rechazada, compatibilidad de esquema | 2 | §5 y documento `02-Evidencias-de-Verificacion.md` |
