@@ -7,8 +7,8 @@
 | Solución | `Gestion del Hotel Crown.slnx` (.NET 10, ASP.NET Core MVC + API REST) |
 | Repositorio de entrega | `github.com/jaydenhammerxx245-klkrd/Crown-Funcional` (rama `main`) |
 | Repositorio de trabajo | `github.com/jaydenhammerxx245-klkrd/ghc` (rama `refactor/capa-api-y-desacoplamiento`) |
-| Línea base «antes» | commit `f213dc3` — *Add project files* (código original del equipo) |
-| Primer commit ejecutable | `f107cb3` — *Corrige errores de ejecución de la aplicación web* |
+| Línea base «antes» | commit `678d01a` — *Add project files* (código original del equipo) |
+| Primer commit ejecutable | `38879c9` — *Corrige errores de ejecución de la aplicación web* |
 | Entorno verificado | .NET SDK 10.0.401 · Windows · sin SQL Server instalado |
 
 ---
@@ -55,7 +55,7 @@
 
 ### 2.1 Método
 
-Se revisó el código de la línea base `f213dc3` (estructura, referencias entre proyectos, repositorios, `HotelDbContext` y las consultas SQL manuales), se compiló la solución y se ejecutó la API en el primer commit que arrancó (`f107cb3`) para comprobar el comportamiento real del flujo de reservas. Los fragmentos que se citan a continuación son textuales de ese código.
+Se revisó el código de la línea base `678d01a` (estructura, referencias entre proyectos, repositorios, `HotelDbContext` y las consultas SQL manuales), se compiló la solución y se ejecutó la API en el primer commit que arrancó (`38879c9`) para comprobar el comportamiento real del flujo de reservas. Los fragmentos que se citan a continuación son textuales de ese código.
 
 ### 2.2 Hallazgos concretos en el repositorio
 
@@ -92,7 +92,7 @@ La DAL incluye `Microsoft.EntityFrameworkCore.SqlServer`; por transitividad, **t
 
 #### b) No existían reglas de negocio de reservas
 
-`ReservaBL` solo reenviaba llamadas al repositorio (el código anterior es completo: no validaba fechas, cliente, habitación, disponibilidad, solapamiento ni total). La consecuencia se comprobó ejecutando la API en `f107cb3`:
+`ReservaBL` solo reenviaba llamadas al repositorio (el código anterior es completo: no validaba fechas, cliente, habitación, disponibilidad, solapamiento ni total). La consecuencia se comprobó ejecutando la API en `38879c9`:
 
 ```http
 POST /api/ReservaApi
