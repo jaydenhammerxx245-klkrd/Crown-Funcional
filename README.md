@@ -6,8 +6,6 @@ La solución está organizada como una **arquitectura orientada al dominio**: el
 
 ## Entregas
 
-Repositorio de entrega: **https://github.com/jaydenhammerxx245-klkrd/Crown-Funcional**
-
 | Entrega | Documento |
 |---|---|
 | Práctica de refactorización — Diagnóstico y propuesta | [PDF](https://github.com/jaydenhammerxx245-klkrd/Crown-Funcional/blob/main/docs/01-Diagnostico-y-Propuesta.pdf) · [Markdown](https://github.com/jaydenhammerxx245-klkrd/Crown-Funcional/blob/main/docs/01-Diagnostico-y-Propuesta.md) |
@@ -56,14 +54,3 @@ dotnet test  "Gestion del Hotel Crown.slnx"
 cd HotelApp.W
 dotnet run --launch-profile http
 ```
-
-En **Visual Studio**, el proyecto de inicio debe ser `HotelApp.W` (clic derecho sobre el proyecto → *Establecer como proyecto de inicio*). Es el único proyecto web ejecutable de la solución; `HotelManagement.BL`, `HotelManagement.DAL`, `HotelManagement.Entities` y los dos proyectos de pruebas son bibliotecas y no se ejecutan directamente.
-
-- Web: <http://localhost:5290>
-- API (Swagger): <http://localhost:5290/swagger>
-- Demostración de todos los endpoints: `powershell -ExecutionPolicy Bypass -File docs\demo-api.ps1`
-
-### Base de datos
-
-- **Desarrollo:** SQLite en `HotelApp.W/Crown.db`; se crea sola al iniciar, sin instalar nada.
-- **Producción / SQL Server:** en `appsettings.json`, `"DatabaseProvider": "SqlServer"` y la cadena `DefaultConnection` (por defecto LocalDB, base `Crown`). Para usar SQL Server también en desarrollo, cambie `"DatabaseProvider"` a `"SqlServer"` en `appsettings.Development.json`.
