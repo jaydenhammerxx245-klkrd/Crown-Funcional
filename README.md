@@ -57,6 +57,8 @@ cd HotelApp.W
 dotnet run --launch-profile http
 ```
 
+En **Visual Studio**, el proyecto de inicio debe ser `HotelApp.W` (clic derecho sobre el proyecto → *Establecer como proyecto de inicio*). Es el único proyecto web ejecutable de la solución; `HotelManagement.BL`, `HotelManagement.DAL`, `HotelManagement.Entities` y los dos proyectos de pruebas son bibliotecas y no se ejecutan directamente.
+
 - Web: <http://localhost:5290>
 - API (Swagger): <http://localhost:5290/swagger>
 - Demostración de todos los endpoints: `powershell -ExecutionPolicy Bypass -File docs\demo-api.ps1`
