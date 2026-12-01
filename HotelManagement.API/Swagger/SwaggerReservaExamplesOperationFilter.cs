@@ -2,6 +2,8 @@ using System.Text.Json;
 using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
+namespace HotelManagement.API.Swagger;
+
 /// <summary>
 /// Muestra en Swagger UI los tres pares de ejemplo de Reserva (huésped y persona
 /// que atendió) tanto en el cuerpo de POST/PUT como en la respuesta del GET.

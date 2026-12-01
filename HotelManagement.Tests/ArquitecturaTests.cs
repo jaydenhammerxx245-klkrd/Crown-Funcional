@@ -36,6 +36,7 @@ namespace HotelManagement.Tests
         [Theory]
         [InlineData("HotelManagement.Entities")]
         [InlineData("HotelManagement.BL")]
+        [InlineData("HotelManagement.API")]
         [InlineData("HotelManagement.Tests")]
         public void ProyectoNoDeclaraDependenciasDePersistencia(string proyecto)
         {
@@ -48,10 +49,15 @@ namespace HotelManagement.Tests
         [Fact]
         public void ControladoresNoUsanLaBaseDeDatosDirectamente()
         {
-            var carpetas = new[] { "Controllers", "Api" }
-                .Select(c => Path.Combine(Raiz, "HotelApp.W", c));
+            var carpetas = new[]
+            {
+                Path.Combine(Raiz, "HotelApp.W", "Controllers"),
+                Path.Combine(Raiz, "HotelManagement.API", "Controllers"),
+                Path.Combine(Raiz, "HotelManagement.API", "Swagger"),
+            };
 
             var infractores = carpetas
+                .Where(Directory.Exists)
                 .SelectMany(c => Directory.GetFiles(c, "*.cs"))
                 .Where(f => Regex.IsMatch(File.ReadAllText(f), @"HotelDbContext|HotelManagement\.DAL"))
                 .Select(Path.GetFileName)

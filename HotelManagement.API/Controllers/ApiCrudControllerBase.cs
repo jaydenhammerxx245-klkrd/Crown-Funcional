@@ -1,7 +1,7 @@
 using HotelManagement.Entities;
 using Microsoft.AspNetCore.Mvc;
 
-namespace HotelApp.W.Controllers.Api
+namespace HotelManagement.API.Controllers
 {
     /// <summary>
     /// Operaciones CRUD compartidas por las 8 APIs. Cada controlador concreto solo aporta

@@ -2,7 +2,7 @@ using HotelManagement.BL.Interfaces;
 using HotelManagement.Entities;
 using Microsoft.AspNetCore.Mvc;
 
-namespace HotelApp.W.Controllers.Api
+namespace HotelManagement.API.Controllers
 {
     /// <summary>Datos de un usuario que devuelve la API (nunca incluye la clave).</summary>
     public record UsuarioRespuesta(int IdUsuario, string NombreUsuario, string Rol)

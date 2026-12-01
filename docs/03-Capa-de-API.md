@@ -14,11 +14,11 @@ Rama: `refactor/capa-api-y-desacoplamiento` · Documentación interactiva: `http
 
 ## 2. Arquitectura de la capa de API
 
-Cada controlador de API recibe por inyección de dependencias el **servicio de negocio** de su entidad. El servicio, a su vez, usa el **repositorio** construido en la práctica anterior (`ClienteRP`, `ReservaRP`…), a través de la interfaz que define la capa de negocio.
+La API es su propio proyecto, **`HotelManagement.API`**: contiene los controladores (`Controllers/`) y los filtros de Swagger (`Swagger/`), y se registra en el host con `AddHotelApi()` y `AddHotelSwagger()`. Cada controlador recibe por inyección de dependencias el **servicio de negocio** de su entidad. El servicio, a su vez, usa el **repositorio** construido en la práctica anterior (`ClienteRP`, `ReservaRP`…), a través de la interfaz que define la capa de negocio. El proyecto `HotelApp.W` solo compone las implementaciones y sirve el Swagger en la misma URL de siempre.
 
 ```mermaid
 flowchart LR
-    C["Cliente HTTP<br/>(Swagger / Postman / .http)"] --> API["Controlador de API<br/>(ClienteApiController…)<br/>HotelApp.W/Api"]
+    C["Cliente HTTP<br/>(Swagger / Postman / .http)"] --> API["Controlador de API<br/>(ClienteApiController…)<br/>HotelManagement.API/Controllers"]
     API --> BL["Servicio de negocio<br/>(ClienteBL…)<br/>reglas de negocio"]
     BL --> IR["Interfaz de repositorio<br/>(IClienteRepositorio…)<br/>contrato en BL"]
     RP["Repositorio EF<br/>(ClienteRP…)<br/>HotelManagement.DAL"] -. implementa .-> IR
@@ -94,7 +94,7 @@ Códigos obtenidos por endpoint:
 | Usuario | 201 | 200 | 200 | 200 | 204 · 404 |
 | Reserva | 201 · **422** ×4 | 200 | 200 | 200 | 204 |
 
-Además, `ApiHttpTests` (11 pruebas automáticas) verifica los códigos 201, 400, 404, 409 y 422 levantando la API en memoria, y en total pasan **67 pruebas** (`dotnet test`).
+Además, `ApiHttpTests` (11 pruebas automáticas) verifica los códigos 201, 400, 404, 409 y 422 levantando la API en memoria, y en total pasan **68 pruebas** (`dotnet test`).
 
 ## 5. Cómo ejecutar y probar
 
@@ -125,4 +125,4 @@ dotnet run --launch-profile http
    - `DELETE /api/ClienteApi/1` → **409**: no se puede borrar un cliente con reservas.
 6. **Usuario (20 s).** Mostrar que `GET` no devuelve la clave.
 7. **Persistencia (20 s).** Detener y volver a iniciar la aplicación; `GET` sigue mostrando los datos.
-8. **Cierre (20 s).** `dotnet test` → 67 pruebas correctas.
+8. **Cierre (20 s).** `dotnet test` → 68 pruebas correctas.

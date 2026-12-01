@@ -1,4 +1,5 @@
 using HotelApp.W.Models;
+using HotelManagement.API;
 using HotelManagement.BL.Interfaces;
 using HotelManagement.BL.Services;
 using HotelManagement.DAL.Context;
@@ -18,7 +19,8 @@ public partial class Program {
             builder.Configuration.GetSection(AdminCredentialsOptions.SectionName));
 
         builder.Services.AddControllersWithViews()
-            .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+            .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
+            .AddHotelApi();
 
         var dbProvider = builder.Configuration["DatabaseProvider"] ?? "SqlServer";
         builder.Services.AddDbContext<HotelDbContext>(options =>
@@ -50,38 +52,8 @@ public partial class Program {
         builder.Services.AddScoped<IDashboardBL, DashboardBL>();
 
 
-        builder.Services.AddEndpointsApiExplorer();
-        builder.Services.AddControllers()
-            .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
-            .ConfigureApiBehaviorOptions(options =>
-            {
-                // Respuesta 400 de validación con título en español (el detalle de cada campo viene de las entidades).
-                options.InvalidModelStateResponseFactory = contexto =>
-                    new Microsoft.AspNetCore.Mvc.BadRequestObjectResult(
-                        new Microsoft.AspNetCore.Mvc.ValidationProblemDetails(contexto.ModelState)
-                        {
-                            Title = "Uno o más datos no son válidos.",
-                            Status = StatusCodes.Status400BadRequest,
-                        });
-            });
-        builder.Services.AddSwaggerGen(options =>
-        {
-            options.SwaggerDoc("v1", new()
-            {
-                Title = "Hotel Crown API",
-                Version = "v1",
-                Description = "API REST del Sistema de Gestión de Reservas de Hoteles."
-            });
-
-            // Ejemplos concretos en los esquemas (GET y POST) en lugar de "string"/0.
-            options.SchemaFilter<SwaggerExamplesSchemaFilter>();
-            // Reserva: tres ejemplos con huésped y persona que atendió.
-            options.OperationFilter<SwaggerReservaExamplesOperationFilter>();
-
-            var xml = Path.Combine(AppContext.BaseDirectory, $"{typeof(Program).Assembly.GetName().Name}.xml");
-            if (File.Exists(xml))
-                options.IncludeXmlComments(xml);
-        });
+        // La API y Swagger se registran desde su propia capa (HotelManagement.API).
+        builder.Services.AddHotelSwagger();
 
         var app = builder.Build();
 
@@ -107,8 +79,7 @@ public partial class Program {
             app.UseHttpsRedirection();
         }
         app.UseRouting();
-        app.UseSwagger();
-        app.UseSwaggerUI();
+        app.UseHotelSwagger();
         app.UseAuthorization();
         app.MapStaticAssets();
 

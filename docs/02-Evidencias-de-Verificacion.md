@@ -28,13 +28,13 @@ dotnet test "Gestion del Hotel Crown.slnx"
 ```
 
 ```
-Passed!  - Failed: 0, Passed: 51, Skipped: 0, Total: 51 - HotelManagement.Tests.dll
+Passed!  - Failed: 0, Passed: 52, Skipped: 0, Total: 52 - HotelManagement.Tests.dll
 Passed!  - Failed: 0, Passed: 16, Skipped: 0, Total: 16 - HotelManagement.IntegrationTests.dll
 ```
 
-**67 pruebas, 0 fallos.** Lista completa con el nombre de cada prueba: `docs/evidencias/pruebas.txt`.
+**68 pruebas, 0 fallos.** Lista completa con el nombre de cada prueba: `docs/evidencias/pruebas.txt`.
 
-### 2.1 Pruebas sin base de datos (`HotelManagement.Tests`, 51)
+### 2.1 Pruebas sin base de datos (`HotelManagement.Tests`, 52)
 
 | Clase | Pruebas | Qué demuestra |
 |---|---|---|
@@ -42,7 +42,7 @@ Passed!  - Failed: 0, Passed: 16, Skipped: 0, Total: 16 - HotelManagement.Integr
 | `ReservaDominioTests` | 12 | Reglas de la entidad `Reserva` por sí sola: `Noches`, `SeSolapaCon` (7 casos), `ValidarDatos` y `CalcularTotal`. |
 | `ValidacionEntidadesTests` | 9 | Validaciones declaradas en las entidades: campos obligatorios, correo, capacidad, precio, piso, salario, clave. |
 | `ServiciosCrudTests` | 4 | `ClienteBL` y `HabitacionBL`: CRUD y la regla que impide borrar con reservas. |
-| `ArquitecturaTests` | 6 | BL y Entities no referencian la DAL, EF ni SqlClient (en los ensamblados **y** en los `.csproj`), y ningún controlador usa la base de datos directamente. |
+| `ArquitecturaTests` | 7 | BL y Entities no referencian la DAL, EF ni SqlClient (en los ensamblados **y** en los `.csproj`), y ningún controlador usa la base de datos directamente. |
 | `TipoHabitacionTests` | 1 | Catálogo de tipos de habitación: valores válidos y conversión al guardar. |
 | `DashboardBLTests` | 1 | Indicadores del panel de inicio calculados a partir de los repositorios. |
 
@@ -145,8 +145,8 @@ La reserva válida sí queda registrada, con el total calculado por el sistema (
 
 1. **Por referencias de proyecto.** `HotelManagement.Tests.csproj` solo referencia `HotelManagement.BL` y `HotelManagement.Entities`. No referencia la DAL ni ningún paquete de Entity Framework, así que **no puede** abrir una base de datos (ver `docs/evidencias/dependencias-proyectos.txt`).
 2. **Por sustitución.** Las pruebas crean `ReservaBL`, `ClienteBL` y `HabitacionBL` con repositorios falsos en memoria (`Fakes/RepositoriosEnMemoria.cs`) que implementan las interfaces `IReservaRepositorio`, `IHabitacionRepositorio` e `IClienteRepositorio`. Esto solo es posible porque esas interfaces ahora pertenecen al negocio.
-3. **Por prueba automática de arquitectura.** `ArquitecturaTests` falla si BL o Entities referencian `HotelManagement.DAL`, `Microsoft.EntityFrameworkCore*` o `Microsoft.Data.SqlClient`, tanto en el ensamblado compilado como en el archivo `.csproj`.
-4. **Por entorno.** Las 51 pruebas terminan en unos 0,1–0,2 s en un equipo que **no tiene SQL Server instalado**.
+3. **Por prueba automática de arquitectura.** `ArquitecturaTests` falla si BL, Entities o la capa API referencian `HotelManagement.DAL`, `Microsoft.EntityFrameworkCore*` o `Microsoft.Data.SqlClient`, tanto en el ensamblado compilado como en el archivo `.csproj`. Tampoco permite que los controladores usen `HotelDbContext` directamente.
+4. **Por entorno.** Las 52 pruebas terminan en unos 0,1–0,2 s en un equipo que **no tiene SQL Server instalado**.
 
 Comparación de dependencias:
 
@@ -154,6 +154,8 @@ Comparación de dependencias:
 ANTES   HotelManagement.BL  -> HotelManagement.DAL, HotelManagement.Entities
 DESPUÉS HotelManagement.BL  -> HotelManagement.Entities
         HotelManagement.DAL -> HotelManagement.BL, HotelManagement.Entities, EF Core
+        HotelManagement.API -> HotelManagement.BL, HotelManagement.Entities, Swagger
+        HotelApp.W          -> HotelManagement.API, BL, DAL, Entities
 ```
 
 Esa es exactamente la regla de una arquitectura orientada al dominio: el núcleo (entidades + casos de uso + puertos) no conoce la persistencia, y el adaptador (EF Core) depende de él. La prueba automática impide que la flecha se invierta de nuevo.

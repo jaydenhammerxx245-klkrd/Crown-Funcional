@@ -17,9 +17,9 @@
 
 1. **El problema.** La capa de negocio (`HotelManagement.BL`) **referenciaba el proyecto de datos** (`HotelManagement.DAL`) y usaba contratos que vivían dentro de la DAL (`IReservaDAL`). El negocio, por tanto, dependía de Entity Framework y de SQL Server. Además, la persistencia estaba repartida de tres formas distintas (EF, listas `static` en la DAL y una lista `static` dentro del propio negocio) y no existían reglas de reserva: la API aceptaba una reserva con la salida antes de la entrada y con total negativo.
 2. **La causa.** Dependencia invertida: la política de negocio apuntaba al detalle técnico, en lugar de que el detalle técnico implementara un contrato definido por el negocio. Cambiar la forma de guardar una reserva obligaba a tocar y recompilar el negocio y a arrastrar SQL Server a cualquier prueba.
-3. **La solución.** Una **arquitectura orientada al dominio** (DDD táctico + puertos y adaptadores) sin crear proyectos nuevos: el modelo y las reglas viven en `HotelManagement.Entities`, los casos de uso y los contratos en `HotelManagement.BL` (`IRepositorio<T>`, `IReservaRepositorio`), la persistencia es un adaptador en `HotelManagement.DAL` y `HotelApp.W` compone las implementaciones. Las reglas de reserva se prueban con repositorios en memoria, **sin base de datos**.
+3. **La solución.** Una **arquitectura orientada al dominio** (DDD táctico + puertos y adaptadores): el modelo y las reglas viven en `HotelManagement.Entities`, los casos de uso y los contratos en `HotelManagement.BL` (`IRepositorio<T>`, `IReservaRepositorio`), la persistencia es un adaptador en `HotelManagement.DAL`, la API REST y Swagger se separaron en `HotelManagement.API` y `HotelApp.W` compone las implementaciones. Las reglas de reserva se prueban con repositorios en memoria, **sin base de datos**.
 4. **El resultado.** El negocio y el dominio ya no referencian la DAL, EF Core ni SqlClient (lo verifica una prueba automática). El flujo de reservas conserva su comportamiento y el esquema de base de datos original sigue siendo válido: las tablas y columnas existentes no se renombraron ni se eliminaron.
-5. **Lo que no se hizo.** No se reestructuró la solución ni se renombraron los proyectos existentes: se conservan `HotelManagement.Entities`, `HotelManagement.BL`, `HotelManagement.DAL`, `HotelApp.W` y los nombres de las clases (`ReservaBL`, `ReservaRP`, etc.). El cambio es incremental y reconocible para el equipo.
+5. **Lo que no se hizo.** No se renombraron los proyectos existentes: se conservan `HotelManagement.Entities`, `HotelManagement.BL`, `HotelManagement.DAL`, `HotelApp.W` y los nombres de las clases (`ReservaBL`, `ReservaRP`, etc.). La única capa nueva es `HotelManagement.API`, creada para separar los controladores REST y Swagger de la web. El cambio es incremental y reconocible para el equipo.
 
 ### Cumplimiento de la rúbrica
 
@@ -216,12 +216,12 @@ Lectura del diagrama:
 1. **Ataca la causa diagnosticada, no el síntoma.** Invierte la flecha BL → DAL sin reestructurar la solución: el negocio define lo que necesita y la DAL lo cumple.
 2. **Hace posible la prueba sin base de datos.** El proyecto de pruebas referencia solo `HotelManagement.BL` y `HotelManagement.Entities`; los repositorios falsos implementan interfaces del negocio. Es imposible abrir una conexión desde ahí.
 3. **Conserva el comportamiento y el esquema.** No se renombran tablas ni columnas; los repositorios mantienen su nombre (`ReservaRP`, `ClienteRP`…) y su semántica. La compatibilidad se verifica automáticamente (§4.7).
-4. **Es incremental y reconocible.** Se conservan los cuatro proyectos y las interfaces `I*BL`. El equipo no tiene que reaprender la solución; solo cambia de dónde salen los contratos de persistencia.
+4. **Es incremental y reconocible.** Se conservan los proyectos originales y las interfaces `I*BL`; solo se agrega `HotelManagement.API` como adaptador de entrega. El equipo no tiene que reaprender la solución; solo cambia de dónde salen los contratos de persistencia y dónde viven los controladores REST.
 5. **Tiene un límite claro.** Si en el futuro se necesita otro almacenamiento, se agrega una implementación nueva de los contratos y se cambia el registro en `Program.cs`; ni el dominio ni el negocio se enteran.
 
 ### 3.2 Enfoque: arquitectura orientada al dominio
 
-La solución elegida aplica la regla central de una arquitectura orientada al dominio: **el modelo y las reglas del negocio ocupan el centro y las dependencias apuntan hacia ellos**; la persistencia es un detalle reemplazable en el borde. No se crean proyectos nuevos ni se renombran los existentes: el núcleo pasa a ser `HotelManagement.Entities` + `HotelManagement.BL`, y la DAL queda como adaptador.
+La solución elegida aplica la regla central de una arquitectura orientada al dominio: **el modelo y las reglas del negocio ocupan el centro y las dependencias apuntan hacia ellos**; la persistencia y la entrega HTTP son detalles reemplazables en el borde. No se renombran los proyectos existentes: el núcleo pasa a ser `HotelManagement.Entities` + `HotelManagement.BL`, la DAL queda como adaptador de persistencia y `HotelManagement.API` como adaptador de entrega REST.
 
 | Concepto de DDD | Dónde está en el código |
 |---|---|
@@ -230,7 +230,7 @@ La solución elegida aplica la regla central de una arquitectura orientada al do
 | Raíz de agregado | `Reserva`: sus invariantes (fechas, cliente/habitación, total) se protegen en la propia entidad |
 | Servicios de aplicación (casos de uso) | `ReservaBL`, `ClienteBL`, `HabitacionBL`, `DashboardBL`…: orquestan el agregado y los puertos |
 | Puertos (contratos del núcleo) | `HotelManagement.BL/Repositorios/IRepositorio<T>`, `IReservaRepositorio`, `IClienteRepositorio`… |
-| Adaptadores | `HotelManagement.DAL/Repositories/*RP` + `HotelDbContext` (EF Core); controladores MVC y API en `HotelApp.W` |
+| Adaptadores | `HotelManagement.DAL/Repositories/*RP` + `HotelDbContext` (EF Core); controladores MVC en `HotelApp.W`; controladores REST y Swagger en `HotelManagement.API` |
 | Raíz de composición | `HotelApp.W/Program.cs`: elige qué adaptador implementa cada puerto |
 | Pruebas del núcleo | `HotelManagement.Tests`: adaptadores en memoria, sin EF ni SQL Server |
 
@@ -238,7 +238,7 @@ La solución elegida aplica la regla central de una arquitectura orientada al do
 
 **Qué hace que esto sea DDD y no solo «capas»:** las reglas no están en los controladores ni en el SQL, sino en la entidad y en los servicios de aplicación; el dominio no menciona EF Core ni conoce la base de datos; los repositorios son interfaces declaradas por el núcleo; el mapeo relacional (tablas, claves, precisión) vive únicamente en el adaptador (`HotelDbContext` con Fluent API).
 
-**Lo que deliberadamente no se hizo:** no se separaron `Domain` y `Application` en proyectos distintos, ni se introdujeron eventos de dominio, agregados independientes para `Cliente`/`Habitacion` o modelos de persistencia duplicados. Eso corresponde a la alternativa C y su costo no se justifica para este sistema; la estructura actual ya permite verificarlo todo sin base de datos y aísla el cambio de almacenamiento.
+**Lo que deliberadamente no se hizo:** no se separaron `Domain` y `Application` en proyectos distintos, ni se introdujeron eventos de dominio, agregados independientes para `Cliente`/`Habitacion` o modelos de persistencia duplicados. Eso corresponde a la alternativa C y su costo no se justifica para este sistema; la estructura actual ya permite verificarlo todo sin base de datos y aísla el cambio de almacenamiento. Sí se separó la entrega HTTP (API + Swagger) de la web MVC, porque era la única capa que aún estaba mezclada con la composición.
 
 ---
 
@@ -253,7 +253,8 @@ En concreto:
 - `HotelManagement.Entities` no referencia ningún proyecto.
 - `HotelManagement.BL` referencia solo `Entities` y **declara** `IRepositorio<T>` y `IReservaRepositorio`, `IClienteRepositorio`, etc. en `HotelManagement.BL/Repositorios/`.
 - `HotelManagement.DAL` referencia `BL` y `Entities`, e **implementa** esos contratos (`RepositorioBase<T>`, `ReservaRP`, `ClienteRP`…).
-- `HotelApp.W` referencia todo y **compone**: decide qué implementación usa cada contrato en `Program.cs`.
+- `HotelManagement.API` referencia `BL` y `Entities`: expone los casos de uso como endpoints REST y concentra Swagger.
+- `HotelApp.W` referencia API, BL, DAL y Entities, y **compone**: decide qué implementación usa cada contrato en `Program.cs`.
 
 ### 4.2 Organización resultante
 
@@ -262,7 +263,8 @@ En concreto:
 | `HotelManagement.Entities` (dominio) | Entidades y reglas propias de la reserva: `Noches`, `ValidarDatos()`, `SeSolapaCon()`, `CalcularTotal()`; `ReglaNegocioException` | — |
 | `HotelManagement.BL` (núcleo: aplicación + puertos) | Servicios `*BL` (casos de uso) y **contratos de persistencia** `IRepositorio<T>`, `IReservaRepositorio`… (`Repositorios/`) | `Entities` |
 | `HotelManagement.DAL` (adaptador de persistencia) | `HotelDbContext`, `RepositorioBase<T>` (EF) y `ReservaRP`, `ClienteRP`… que **implementan** los contratos de BL | `BL`, `Entities`, EF Core |
-| `HotelApp.W` (presentación) | MVC + API; `Program.cs` registra qué implementación usa cada contrato | `BL`, `DAL`, `Entities` |
+| `HotelManagement.API` (adaptador de entrega) | Controladores `*ApiController`, `ApiLayerExtensions` y filtros de Swagger | `BL`, `Entities` |
+| `HotelApp.W` (web + composición) | MVC, vistas y `Program.cs`: registra las dependencias y monta la API | `API`, `BL`, `DAL`, `Entities` |
 | `HotelManagement.Tests` | Reglas de negocio con repositorios en memoria | **Solo `BL` y `Entities`** |
 | `HotelManagement.IntegrationTests` | Compatibilidad del esquema, flujo con repositorios reales y API por HTTP | `DAL`, `BL`, `Entities`, `HotelApp.W` |
 
@@ -326,7 +328,8 @@ La clave es que `ReservaBL` **no menciona** `HotelManagement.DAL` en ningún `us
 
 ```mermaid
 flowchart TB
-    W["HotelApp.W<br/>(MVC + API)<br/>raíz de composición"]
+    W["HotelApp.W<br/>(MVC + composición)<br/>raíz de composición"]
+    API["HotelManagement.API<br/>REST + Swagger<br/>*ApiController"]
     BL["HotelManagement.BL<br/>núcleo de dominio/aplicación<br/>ReservaBL<br/>IReservaRepositorio ← contrato aquí"]
     DAL["HotelManagement.DAL<br/>adaptador de persistencia<br/>ReservaRP : IReservaRepositorio<br/>HotelDbContext"]
     E["HotelManagement.Entities<br/>modelo de dominio<br/>Reserva + reglas"]
@@ -334,7 +337,9 @@ flowchart TB
     T["HotelManagement.Tests<br/>repositorios en memoria"]
     IT["HotelManagement.IntegrationTests"]
 
+    API --> BL
     W --> BL
+    W -- "registra la capa<br/>AddHotelApi/AddHotelSwagger" --> API
     W -- "solo para registrar<br/>implementaciones" --> DAL
     BL --> E
     DAL -- "implementa los contratos" --> BL
@@ -347,6 +352,7 @@ flowchart TB
 
     style BL fill:#e3f4e8,stroke:#1e8449
     style E fill:#e3f4e8,stroke:#1e8449
+    style API fill:#e3f4e8,stroke:#1e8449
     style T fill:#e3f4e8,stroke:#1e8449
 ```
 
@@ -378,7 +384,7 @@ Si se viola una regla se lanza `ReglaNegocioException`; la API responde **422** 
 1. **Por referencias de proyecto.** `HotelManagement.Tests.csproj` referencia únicamente `HotelManagement.BL` y `HotelManagement.Entities`; no incluye EF Core, SqlClient ni la DAL. No puede abrir una conexión.
 2. **Por sustitución.** Las pruebas construyen `ReservaBL`, `ClienteBL` y `HabitacionBL` con repositorios falsos en memoria (`Fakes/RepositoriosEnMemoria.cs`) que implementan `IReservaRepositorio`, `IHabitacionRepositorio` e `IClienteRepositorio`. Eso solo es posible porque esas interfaces pertenecen al negocio.
 3. **Por prueba automática de arquitectura.** `ArquitecturaTests` falla si `BL`, `Entities` o `Tests` referencian `HotelManagement.DAL`, `Microsoft.EntityFrameworkCore*` o `Microsoft.Data.SqlClient`, tanto en el ensamblado compilado como en el `.csproj`; también falla si un controlador usa `HotelDbContext` o la DAL.
-4. **Por entorno.** Las 51 pruebas unitarias terminan en milisegundos en un equipo **sin SQL Server instalado**.
+4. **Por entorno.** Las 52 pruebas unitarias terminan en milisegundos en un equipo **sin SQL Server instalado**.
 
 Ejemplo del estilo de prueba:
 
@@ -446,16 +452,16 @@ dotnet build "Gestion del Hotel Crown.slnx" --no-incremental
 # Build succeeded. 0 Warning(s), 0 Error(s)
 
 dotnet test "Gestion del Hotel Crown.slnx"
-# HotelManagement.Tests ............ 51 aprobadas, 0 fallos
+# HotelManagement.Tests ............ 52 aprobadas, 0 fallos
 # HotelManagement.IntegrationTests . 16 aprobadas, 0 fallos
-# Total: 67 pruebas, 0 fallos
+# Total: 68 pruebas, 0 fallos
 ```
 
 La verificación incluye:
 
 1. **Reserva exitosa** por API con total calculado por el sistema (3 noches × 80 = 240) y por la interfaz MVC.
 2. **Reserva rechazada** por regla de negocio (solapamiento, fechas invertidas, habitación no disponible, cliente inexistente) con código 422 y motivo.
-3. **Reglas sin base de datos**: 51 pruebas unitarias con repositorios en memoria y una prueba de arquitectura que impide que BL/Entities/Tests referencien la DAL o EF.
+3. **Reglas sin base de datos**: 52 pruebas unitarias con repositorios en memoria y una prueba de arquitectura que impide que BL/Entities/API/Tests referencien la DAL o EF.
 4. **Compatibilidad de esquema**: comparación automática del DDL y conservación de las columnas originales de `Reservas`.
 
 ---

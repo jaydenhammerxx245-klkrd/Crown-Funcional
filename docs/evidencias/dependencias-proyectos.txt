@@ -23,8 +23,13 @@ HotelManagement.DAL ->
     [paquete]  Microsoft.EntityFrameworkCore.SqlServer
     [proyecto] HotelManagement.BL
     [proyecto] HotelManagement.Entities
-HotelApp.W ->
+HotelManagement.API ->
     [paquete]  Swashbuckle.AspNetCore
+    [framework] Microsoft.AspNetCore.App
+    [proyecto] HotelManagement.BL
+    [proyecto] HotelManagement.Entities
+HotelApp.W ->
+    [proyecto] HotelManagement.API
     [proyecto] HotelManagement.BL
     [proyecto] HotelManagement.DAL
     [proyecto] HotelManagement.Entities
@@ -38,3 +43,8 @@ HotelManagement.IntegrationTests ->
     [proyecto] HotelManagement.BL
     [proyecto] HotelManagement.Entities
     [proyecto] HotelApp.W
+
+== Regla verificada ==
+BL y Entities no declaran dependencias de DAL, EF Core ni SqlClient.
+La capa API no declara dependencias de persistencia: solo BL y Entities.
+El paquete Swagger y los controladores REST salieron de HotelApp.W y viven en HotelManagement.API.

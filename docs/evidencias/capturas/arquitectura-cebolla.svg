@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+  <rect width="1600" height="1050" fill="#ffffff"/>
+  <text x="800" y="70" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="34" font-weight="700" fill="#123c5f">Arquitectura cebolla — Hotel Crown</text>
+  <text x="800" y="108" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="19" fill="#4a6780">Las dependencias apuntan hacia el centro: el dominio no depende de nadie</text>
+
+  <ellipse cx="800" cy="620" rx="760" ry="390" fill="#e8f4fd" stroke="#1f6fb2" stroke-width="4"/>
+  <ellipse cx="800" cy="620" rx="620" ry="315" fill="#cbe6f8" stroke="#1f6fb2" stroke-width="4"/>
+  <ellipse cx="800" cy="620" rx="480" ry="240" fill="#a6d4f0" stroke="#1f6fb2" stroke-width="4"/>
+  <ellipse cx="800" cy="620" rx="340" ry="160" fill="#1f6fb2" stroke="#123c5f" stroke-width="3"/>
+
+  <text x="800" y="265" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="30" font-weight="700" fill="#0b3a5c">ADAPTADORES DE ENTREGA</text>
+  <text x="800" y="298" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="21" font-weight="600" fill="#0b3a5c">HotelApp.W (MVC) · HotelManagement.API (REST + Swagger)</text>
+
+  <text x="800" y="350" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="25" font-weight="700" fill="#0b3a5c">INFRAESTRUCTURA · HotelManagement.DAL · EF Core</text>
+
+  <text x="800" y="438" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="24" font-weight="700" fill="#0b3a5c">APLICACIÓN · BL · casos de uso + contratos</text>
+
+  <text x="800" y="600" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="36" font-weight="700" fill="#ffffff">DOMINIO</text>
+  <text x="800" y="645" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="23" fill="#ffffff">HotelManagement.Entities</text>
+  <text x="800" y="680" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="18" fill="#d8ecff">entidades y reglas de reserva</text>
+
+  <text x="800" y="1030" text-anchor="middle" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="18" fill="#4a6780">Web y API usan BL · DAL implementa los contratos de BL · BL usa Entities · Program.cs compone las implementaciones</text>
+</svg>

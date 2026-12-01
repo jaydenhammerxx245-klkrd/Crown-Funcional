@@ -4,6 +4,8 @@ using HotelManagement.Entities;
 using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
+namespace HotelManagement.API.Swagger;
+
 /// <summary>
 /// Examples reales para los esquemas de la API. Swashbuckle, por defecto, muestra
 /// "string" y 0; aquí se muestran valores representativos de Hotel Crown.

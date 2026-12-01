@@ -2,7 +2,7 @@ using HotelManagement.BL.Interfaces;
 using HotelManagement.Entities;
 using Microsoft.AspNetCore.Mvc;
 
-namespace HotelApp.W.Controllers.Api
+namespace HotelManagement.API.Controllers
 {
     /// <summary>API REST de edificios (Build).</summary>
     [Route("api/[controller]")]

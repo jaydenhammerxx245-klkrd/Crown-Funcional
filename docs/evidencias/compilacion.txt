@@ -1,15 +1,15 @@
-﻿  Determining projects to restore...
+  Determining projects to restore...
   All projects are up-to-date for restore.
   HotelManagement.Entities -> C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelManagement.Entities\bin\Debug\net10.0\HotelManagement.Entities.dll
   HotelManagement.BL -> C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelManagement.BL\bin\Debug\net10.0\HotelManagement.BL.dll
-  HotelManagement.Tests -> C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelManagement.Tests\bin\Debug\net10.0\HotelManagement.Tests.dll
   HotelManagement.DAL -> C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelManagement.DAL\bin\Debug\net10.0\HotelManagement.DAL.dll
-  Gestion del Hotel Crown -> C:\Users\jayde\source\repos\Gestion del Hotel Crown\Gestion del Hotel Crown\bin\Debug\net10.0\Gestion del Hotel Crown.dll
+  HotelManagement.Tests -> C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelManagement.Tests\bin\Debug\net10.0\HotelManagement.Tests.dll
+  HotelManagement.API -> C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelManagement.API\bin\Debug\net10.0\HotelManagement.API.dll
   HotelApp.W -> C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelApp.W\bin\Debug\net10.0\HotelApp.W.dll
-  HotelManagement.IntegrationTests -> C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelManagement.IntegrationTests\bin\Debug\net10.0\HotelManagement.IntegrationTests.dll
+  HotelManagement.Integration -> C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelManagement.IntegrationTests\bin\Debug\net10.0\HotelManagement.Integration.dll
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:08.29
+Time Elapsed 00:00:03.54

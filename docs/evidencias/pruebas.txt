@@ -1,69 +1,1385 @@
-﻿Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon(entrada: "2026-12-02", salida: "2026-12-03", habitacion: 2, esperado: False) [138 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.ActualizarReservaInexistente_DevuelveFalse [139 ms]
-Passed HotelManagement.Tests.TipoHabitacionTests.TipoHabitacionBL_CrudCompleto [139 ms]
-Passed HotelManagement.Tests.ServiciosCrudTests.ClienteBL_CrudCompleto [141 ms]
-Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon(entrada: "2026-12-05", salida: "2026-12-08", habitacion: 1, esperado: False) [< 1 ms]
-Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon(entrada: "2026-12-02", salida: "2026-12-03", habitacion: 1, esperado: True) [< 1 ms]
-Passed HotelManagement.Tests.ValidacionEntidadesTests.ClienteVacio_NoEsValido [140 ms]
-Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon(entrada: "2026-11-28", salida: "2026-12-01", habitacion: 1, esperado: False) [< 1 ms]
-Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon(entrada: "2026-11-28", salida: "2026-12-02", habitacion: 1, esperado: True) [< 1 ms]
-Passed HotelManagement.Tests.ReservaDominioTests.CalcularTotal_UsaElPrecioPorNoche [2 ms]
-Passed HotelManagement.Tests.DashboardBLTests.DashboardBL_CalculaResumenDelPanel [144 ms]
-Passed HotelManagement.Tests.ServiciosCrudTests.ClienteConReservas_NoSePuedeEliminar [3 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.ClienteInexistente_SeRechaza [4 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.ReservaQueEmpiezaElDiaDeSalidaDeOtra_SePermite [1 ms]
-Passed HotelManagement.Tests.ServiciosCrudTests.HabitacionBL_CrudCompleto [2 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.ActualizarUnaReserva_NoChocaConsigoMisma_YRecalculaTotal [1 ms]
-Passed HotelManagement.Tests.ServiciosCrudTests.HabitacionConReservas_NoSePuedeEliminar [1 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.ListarObtenerYEliminar_DelegaEnElRepositorio [2 ms]
-Passed HotelManagement.Tests.ArquitecturaTests.ProyectoNoDeclaraDependenciasDePersistencia(proyecto: "HotelManagement.Entities") [149 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.ReservaQueSeSolapa_SeRechaza [< 1 ms]
-Passed HotelManagement.Tests.ArquitecturaTests.ProyectoNoDeclaraDependenciasDePersistencia(proyecto: "HotelManagement.BL") [< 1 ms]
-Passed HotelManagement.Tests.ArquitecturaTests.ProyectoNoDeclaraDependenciasDePersistencia(proyecto: "HotelManagement.Tests") [< 1 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.CambiarUnaReservaAHabitacionNoDisponible_SeRechaza [< 1 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.HabitacionInexistente_SeRechaza [< 1 ms]
-Passed HotelManagement.Tests.ReservaDominioTests.ValidarDatos_RechazaHabitacionInvalida [8 ms]
-Passed HotelManagement.Tests.ValidacionEntidadesTests.HabitacionConDatosInvalidos_NoEsValida(capacidad: 2, precio: 0, piso: 1, errorEsperado: "El precio por noche debe ser mayor que cero.") [11 ms]
-Passed HotelManagement.Tests.ReservaDominioTests.ValidarDatos_AceptaUnaReservaCorrecta [< 1 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.ReservaExistente_SePuedeEditar_AunqueSuHabitacionYaNoEsteDisponible [< 1 ms]
-Passed HotelManagement.Tests.ReservaDominioTests.Noches_SeCalculanPorFecha [< 1 ms]
-Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon_DetectaUnaReservaQueEnvuelveAOtra [< 1 ms]
-Passed HotelManagement.Tests.ReservaDominioTests.ValidarDatos_RechazaClienteInvalido [< 1 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.ElTotalEnviadoPorElCliente_SeIgnora [< 1 ms]
-Passed HotelManagement.Tests.ValidacionEntidadesTests.HabitacionConDatosInvalidos_NoEsValida(capacidad: 2, precio: 80, piso: 0, errorEsperado: "Debe indicar el piso.") [< 1 ms]
-Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon_IgnoraLaMismaReserva [< 1 ms]
-Passed HotelManagement.Tests.ValidacionEntidadesTests.HabitacionConDatosInvalidos_NoEsValida(capacidad: 0, precio: 80, piso: 1, errorEsperado: "La capacidad debe estar entre 1 y 50 personas.") [< 1 ms]
-Passed HotelManagement.Tests.ValidacionEntidadesTests.HabitacionConDatosInvalidos_NoEsValida(capacidad: 2, precio: -80, piso: 1, errorEsperado: "El precio por noche debe ser mayor que cero.") [< 1 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.CambiarDeHabitacion_RecalculaElTotalConElNuevoPrecio [< 1 ms]
-Passed HotelManagement.Tests.ValidacionEntidadesTests.ClienteCompleto_EsValido [1 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.HabitacionSinPrecioValido_SeRechaza [< 1 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.ReservaSinFechas_SeRechaza [< 1 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.ActualizarConFechasQueChocanConOtraReserva_SeRechaza_YNoCambiaNada [1 ms]
-Passed HotelManagement.Tests.ValidacionEntidadesTests.EmpleadoConSalarioNegativo_NoEsValido [1 ms]
-Passed HotelManagement.Tests.ValidacionEntidadesTests.ClienteConCorreoInvalido_NoEsValido [< 1 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.FechasInvalidas_SeRechazan(entrada: "2026-12-05", salida: "2026-12-05") [< 1 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.FechasInvalidas_SeRechazan(entrada: "2026-12-05", salida: "2026-12-01") [< 1 ms]
-Passed HotelManagement.Tests.ValidacionEntidadesTests.UsuarioSinClave_NoEsValido [1 ms]
-Passed HotelManagement.Tests.ArquitecturaTests.ControladoresNoUsanLaBaseDeDatosDirectamente [8 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.HabitacionNoDisponible_SeRechaza [< 1 ms]
-Passed HotelManagement.Tests.ReglasReservaTests.ReservaValida_SeGuarda_YCalculaElTotal [< 1 ms]
-Passed HotelManagement.Tests.ArquitecturaTests.EnsambladoNoReferenciaPersistencia(tipoDeLaCapa: typeof(HotelManagement.BL.Services.ReservaBL)) [1 ms]
-Passed HotelManagement.Tests.ArquitecturaTests.EnsambladoNoReferenciaPersistencia(tipoDeLaCapa: typeof(HotelManagement.Entities.Reserva)) [< 1 ms]
-Passed!  - Failed: 0, Passed: 51, Skipped: 0, Total: 51 - HotelManagement.Tests.dll (net10.0)
-Passed HotelManagement.IntegrationTests.CompatibilidadEsquemaTests.TablaReservas_ConservaSusColumnas [1 s]
-Passed HotelManagement.IntegrationTests.CompatibilidadEsquemaTests.EsquemaSqlServer_EsIdenticoAlDeAntesDelRefactor [23 ms]
-Passed HotelManagement.IntegrationTests.FlujoReservaConBaseDeDatosTests.ReservaSolapada_SeRechaza_YNoSeGuarda [2 s]
-Passed HotelManagement.IntegrationTests.FlujoReservaConBaseDeDatosTests.ReservaValida_SeGuardaEnLaTablaReservas [33 ms]
-Passed HotelManagement.IntegrationTests.FlujoReservaConBaseDeDatosTests.Actualizar_YEliminar_UsanLosRepositoriosReales [126 ms]
-Passed HotelManagement.IntegrationTests.ApiHttpTests.BorrarClienteConReservas_Responde409_YNoLoBorra [2 s]
-Passed HotelManagement.IntegrationTests.ApiHttpTests.ReservaQueViolaUnaRegla_Responde422_ConElMotivo(habitacion: 1, entrada: "2026-12-03", salida: "2026-12-06", motivo: "ya est├í reservada") [364 ms]
-Passed HotelManagement.IntegrationTests.ApiHttpTests.ReservaQueViolaUnaRegla_Responde422_ConElMotivo(habitacion: 1, entrada: "2026-12-10", salida: "2026-12-08", motivo: "fecha de salida") [307 ms]
-Passed HotelManagement.IntegrationTests.ApiHttpTests.ReservaQueViolaUnaRegla_Responde422_ConElMotivo(habitacion: 2, entrada: "2026-12-10", salida: "2026-12-12", motivo: "no est├í disponible") [282 ms]
-Passed HotelManagement.IntegrationTests.ApiHttpTests.DatosObligatoriosFaltantes_Responde400 [178 ms]
-Passed HotelManagement.IntegrationTests.ApiHttpTests.IdInexistente_Responde404_EnGetPutYDelete [183 ms]
-Passed HotelManagement.IntegrationTests.ApiHttpTests.IdDeLaUrlDistintoAlDelCuerpo_Responde400 [142 ms]
-Passed HotelManagement.IntegrationTests.ApiHttpTests.HabitacionConPrecioNegativo_Responde400 [146 ms]
-Passed HotelManagement.IntegrationTests.ApiHttpTests.CrudCompleto_PorHttp [330 ms]
-Passed HotelManagement.IntegrationTests.ApiHttpTests.ReservaValida_Responde201_ConTotalCalculado [211 ms]
-Passed HotelManagement.IntegrationTests.ApiHttpTests.UsuarioApi_NuncaDevuelveLaClave [212 ms]
-Passed!  - Failed: 0, Passed: 16, Skipped: 0, Total: 16 - HotelManagement.IntegrationTests.dll (net10.0)
+Build started 11/30/2026 10:38:00 PM.
+     1>Project "C:\Users\jayde\source\repos\Gestion del Hotel Crown\Gestion del Hotel Crown.slnx" on node 1 (VSTest target(s)).
+     1>ValidateSolutionConfiguration:
+         Building solution configuration "Debug|Any CPU".
+Test run for C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelManagement.Tests\bin\Debug\net10.0\HotelManagement.Tests.dll (.NETCoreApp,Version=v10.0)
+Test run for C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelManagement.IntegrationTests\bin\Debug\net10.0\HotelManagement.Integration.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.A total of 1 test files matched the specified pattern.
+
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.12)
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.12)
+[xUnit.net 00:00:00.14]   Discovering: HotelManagement.Integration
+[xUnit.net 00:00:00.15]   Discovering: HotelManagement.Tests
+[xUnit.net 00:00:00.22]   Discovered:  HotelManagement.Integration
+[xUnit.net 00:00:00.25]   Discovered:  HotelManagement.Tests
+[xUnit.net 00:00:00.26]   Starting:    HotelManagement.Integration
+[xUnit.net 00:00:00.31]   Starting:    HotelManagement.Tests
+  Passed HotelManagement.Tests.TipoHabitacionTests.TipoHabitacionBL_CrudCompleto [15 ms]
+  Passed HotelManagement.Tests.ValidacionEntidadesTests.ClienteVacio_NoEsValido [16 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.ActualizarReservaInexistente_DevuelveFalse [16 ms]
+  Passed HotelManagement.Tests.ServiciosCrudTests.ClienteBL_CrudCompleto [17 ms]
+  Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon(entrada: "2026-12-02", salida: "2026-12-03", habitacion: 2, esperado: False) [14 ms]
+  Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon(entrada: "2026-12-05", salida: "2026-12-08", habitacion: 1, esperado: False) [< 1 ms]
+  Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon(entrada: "2026-12-02", salida: "2026-12-03", habitacion: 1, esperado: True) [< 1 ms]
+  Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon(entrada: "2026-11-28", salida: "2026-12-01", habitacion: 1, esperado: False) [< 1 ms]
+  Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon(entrada: "2026-11-28", salida: "2026-12-02", habitacion: 1, esperado: True) [< 1 ms]
+  Passed HotelManagement.Tests.DashboardBLTests.DashboardBL_CalculaResumenDelPanel [21 ms]
+  Passed HotelManagement.Tests.ReservaDominioTests.CalcularTotal_UsaElPrecioPorNoche [< 1 ms]
+  Passed HotelManagement.Tests.ServiciosCrudTests.ClienteConReservas_NoSePuedeEliminar [4 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.ClienteInexistente_SeRechaza [5 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.ReservaQueEmpiezaElDiaDeSalidaDeOtra_SePermite [1 ms]
+  Passed HotelManagement.Tests.ArquitecturaTests.ProyectoNoDeclaraDependenciasDePersistencia(proyecto: "HotelManagement.Entities") [29 ms]
+  Passed HotelManagement.Tests.ServiciosCrudTests.HabitacionBL_CrudCompleto [4 ms]
+  Passed HotelManagement.Tests.ArquitecturaTests.ProyectoNoDeclaraDependenciasDePersistencia(proyecto: "HotelManagement.BL") [< 1 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.ActualizarUnaReserva_NoChocaConsigoMisma_YRecalculaTotal [2 ms]
+  Passed HotelManagement.Tests.ArquitecturaTests.ProyectoNoDeclaraDependenciasDePersistencia(proyecto: "HotelManagement.API") [< 1 ms]
+  Passed HotelManagement.Tests.ArquitecturaTests.ProyectoNoDeclaraDependenciasDePersistencia(proyecto: "HotelManagement.Tests") [< 1 ms]
+  Passed HotelManagement.Tests.ServiciosCrudTests.HabitacionConReservas_NoSePuedeEliminar [2 ms]
+  Passed HotelManagement.Tests.ReservaDominioTests.ValidarDatos_RechazaHabitacionInvalida [12 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.ListarObtenerYEliminar_DelegaEnElRepositorio [3 ms]
+  Passed HotelManagement.Tests.ReservaDominioTests.ValidarDatos_AceptaUnaReservaCorrecta [< 1 ms]
+  Passed HotelManagement.Tests.ReservaDominioTests.Noches_SeCalculanPorFecha [< 1 ms]
+  Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon_DetectaUnaReservaQueEnvuelveAOtra [< 1 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.ReservaQueSeSolapa_SeRechaza [< 1 ms]
+  Passed HotelManagement.Tests.ReservaDominioTests.ValidarDatos_RechazaClienteInvalido [< 1 ms]
+  Passed HotelManagement.Tests.ReservaDominioTests.SeSolapaCon_IgnoraLaMismaReserva [< 1 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.CambiarUnaReservaAHabitacionNoDisponible_SeRechaza [< 1 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.HabitacionInexistente_SeRechaza [1 ms]
+  Passed HotelManagement.Tests.ValidacionEntidadesTests.HabitacionConDatosInvalidos_NoEsValida(capacidad: 2, precio: 0, piso: 1, errorEsperado: "El precio por noche debe ser mayor que cero.") [16 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.ReservaExistente_SePuedeEditar_AunqueSuHabitacionYaNoEsteDisponible [< 1 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.ElTotalEnviadoPorElCliente_SeIgnora [< 1 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.CambiarDeHabitacion_RecalculaElTotalConElNuevoPrecio [< 1 ms]
+  Passed HotelManagement.Tests.ValidacionEntidadesTests.HabitacionConDatosInvalidos_NoEsValida(capacidad: 2, precio: 80, piso: 0, errorEsperado: "Debe indicar el piso.") [2 ms]
+  Passed HotelManagement.Tests.ValidacionEntidadesTests.HabitacionConDatosInvalidos_NoEsValida(capacidad: 0, precio: 80, piso: 1, errorEsperado: "La capacidad debe estar entre 1 y 50 personas.") [< 1 ms]
+  Passed HotelManagement.Tests.ValidacionEntidadesTests.HabitacionConDatosInvalidos_NoEsValida(capacidad: 2, precio: -80, piso: 1, errorEsperado: "El precio por noche debe ser mayor que cero.") [< 1 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.HabitacionSinPrecioValido_SeRechaza [< 1 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.ReservaSinFechas_SeRechaza [< 1 ms]
+  Passed HotelManagement.Tests.ValidacionEntidadesTests.ClienteCompleto_EsValido [1 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.ActualizarConFechasQueChocanConOtraReserva_SeRechaza_YNoCambiaNada [1 ms]
+  Passed HotelManagement.Tests.ValidacionEntidadesTests.EmpleadoConSalarioNegativo_NoEsValido [1 ms]
+  Passed HotelManagement.Tests.ValidacionEntidadesTests.ClienteConCorreoInvalido_NoEsValido [< 1 ms]
+  Passed HotelManagement.Tests.ArquitecturaTests.ControladoresNoUsanLaBaseDeDatosDirectamente [12 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.FechasInvalidas_SeRechazan(entrada: "2026-12-05", salida: "2026-12-05") [1 ms]
+  Passed HotelManagement.Tests.ValidacionEntidadesTests.UsuarioSinClave_NoEsValido [1 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.FechasInvalidas_SeRechazan(entrada: "2026-12-05", salida: "2026-12-01") [< 1 ms]
+  Passed HotelManagement.Tests.ReglasReservaTests.HabitacionNoDisponible_SeRechaza [< 1 ms]
+  Passed HotelManagement.Tests.ArquitecturaTests.EnsambladoNoReferenciaPersistencia(tipoDeLaCapa: typeof(HotelManagement.BL.Services.ReservaBL)) [2 ms]
+[xUnit.net 00:00:00.47]   Finished:    HotelManagement.Tests
+  Passed HotelManagement.Tests.ReglasReservaTests.ReservaValida_SeGuarda_YCalculaElTotal [< 1 ms]
+  Passed HotelManagement.Tests.ArquitecturaTests.EnsambladoNoReferenciaPersistencia(tipoDeLaCapa: typeof(HotelManagement.Entities.Reserva)) [< 1 ms]
+
+Test Run Successful.
+Total tests: 52
+     Passed: 52
+ Total time: 1.2340 Seconds
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      PRAGMA journal_mode = 'wal';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Build" (
+          "IdBuild" INTEGER NOT NULL CONSTRAINT "PK_Build" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NOT NULL,
+          "CantidadPisos" INTEGER NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Cliente" (
+          "IdCliente" INTEGER NOT NULL CONSTRAINT "PK_Cliente" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Empleado" (
+          "IdEmpleado" INTEGER NOT NULL CONSTRAINT "PK_Empleado" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Cargo" TEXT NOT NULL,
+          "Salario" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Habitaciones" (
+          "IdHabitacion" INTEGER NOT NULL CONSTRAINT "PK_Habitaciones" PRIMARY KEY AUTOINCREMENT,
+          "Numero" TEXT NOT NULL,
+          "Capacidad" INTEGER NOT NULL,
+          "PrecioNoche" TEXT NOT NULL,
+          "Disponible" INTEGER NOT NULL,
+          "IdPiso" INTEGER NOT NULL,
+          "Precio" TEXT NOT NULL,
+          "Tipo" TEXT NOT NULL,
+          "Estado" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Piso" (
+          "IdPiso" INTEGER NOT NULL CONSTRAINT "PK_Piso" PRIMARY KEY AUTOINCREMENT,
+          "NumeroPiso" INTEGER NOT NULL,
+          "IdBuild" INTEGER NOT NULL,
+          "Nombre" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Reservas" (
+          "IdReserva" INTEGER NOT NULL CONSTRAINT "PK_Reservas" PRIMARY KEY AUTOINCREMENT,
+          "IdCliente" INTEGER NOT NULL,
+          "IdHabitacion" INTEGER NOT NULL,
+          "FechaEntrada" TEXT NOT NULL,
+          "FechaSalida" TEXT NOT NULL,
+          "Total" TEXT NOT NULL,
+          "Huesped" TEXT NULL,
+          "AtendidoPor" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "TipoHabitacion" (
+          "IdTipoHabitacion" INTEGER NOT NULL CONSTRAINT "PK_TipoHabitacion" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Usuario" (
+          "IdUsuario" INTEGER NOT NULL CONSTRAINT "PK_Usuario" PRIMARY KEY AUTOINCREMENT,
+          "NombreUsuario" TEXT NOT NULL,
+          "Clave" TEXT NOT NULL,
+          "Rol" TEXT NOT NULL
+      );
+  Passed HotelManagement.IntegrationTests.CompatibilidadEsquemaTests.TablaReservas_ConservaSusColumnas [907 ms]
+  Passed HotelManagement.IntegrationTests.CompatibilidadEsquemaTests.EsquemaSqlServer_EsIdenticoAlDeAntesDelRefactor [31 ms]
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelApp.W
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p0='?' (Size = 3), @p1='?' (Size = 1), @p2='?' (Size = 16), @p3='?' (Size = 4), @p4='?' (Size = 1)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Cliente" ("Apellido", "Cedula", "Correo", "Nombre", "Telefono")
+      VALUES (@p0, @p1, @p2, @p3, @p4)
+      RETURNING "IdCliente";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Boolean), @p2='?', @p3='?' (DbType = Int32), @p4='?' (Size = 3), @p5='?' (DbType = Decimal), @p6='?' (DbType = Decimal), @p7='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Habitaciones" ("Capacidad", "Disponible", "Estado", "IdPiso", "Numero", "Precio", "PrecioNoche", "Tipo")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
+      RETURNING "IdHabitacion";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Boolean), @p2='?', @p3='?' (DbType = Int32), @p4='?' (Size = 3), @p5='?' (DbType = Decimal), @p6='?' (DbType = Decimal), @p7='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Habitaciones" ("Capacidad", "Disponible", "Estado", "IdPiso", "Numero", "Precio", "PrecioNoche", "Tipo")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
+      RETURNING "IdHabitacion";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "c"."IdCliente", "c"."Apellido", "c"."Cedula", "c"."Correo", "c"."Nombre", "c"."Telefono"
+      FROM "Cliente" AS "c"
+      WHERE "c"."IdCliente" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "h"."IdHabitacion", "h"."Capacidad", "h"."Disponible", "h"."Estado", "h"."IdPiso", "h"."Numero", "h"."Precio", "h"."PrecioNoche", "h"."Tipo"
+      FROM "Habitaciones" AS "h"
+      WHERE "h"."IdHabitacion" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@idHabitacion='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "r"."IdReserva", "r"."AtendidoPor", "r"."FechaEntrada", "r"."FechaSalida", "r"."Huesped", "r"."IdCliente", "r"."IdHabitacion", "r"."Total"
+      FROM "Reservas" AS "r"
+      WHERE "r"."IdHabitacion" = @idHabitacion
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?', @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Reservas" ("AtendidoPor", "FechaEntrada", "FechaSalida", "Huesped", "IdCliente", "IdHabitacion", "Total")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6)
+      RETURNING "IdReserva";
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      PRAGMA journal_mode = 'wal';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Build" (
+          "IdBuild" INTEGER NOT NULL CONSTRAINT "PK_Build" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NOT NULL,
+          "CantidadPisos" INTEGER NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Cliente" (
+          "IdCliente" INTEGER NOT NULL CONSTRAINT "PK_Cliente" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Empleado" (
+          "IdEmpleado" INTEGER NOT NULL CONSTRAINT "PK_Empleado" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Cargo" TEXT NOT NULL,
+          "Salario" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Habitaciones" (
+          "IdHabitacion" INTEGER NOT NULL CONSTRAINT "PK_Habitaciones" PRIMARY KEY AUTOINCREMENT,
+          "Numero" TEXT NOT NULL,
+          "Capacidad" INTEGER NOT NULL,
+          "PrecioNoche" TEXT NOT NULL,
+          "Disponible" INTEGER NOT NULL,
+          "IdPiso" INTEGER NOT NULL,
+          "Precio" TEXT NOT NULL,
+          "Tipo" TEXT NOT NULL,
+          "Estado" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Piso" (
+          "IdPiso" INTEGER NOT NULL CONSTRAINT "PK_Piso" PRIMARY KEY AUTOINCREMENT,
+          "NumeroPiso" INTEGER NOT NULL,
+          "IdBuild" INTEGER NOT NULL,
+          "Nombre" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Reservas" (
+          "IdReserva" INTEGER NOT NULL CONSTRAINT "PK_Reservas" PRIMARY KEY AUTOINCREMENT,
+          "IdCliente" INTEGER NOT NULL,
+          "IdHabitacion" INTEGER NOT NULL,
+          "FechaEntrada" TEXT NOT NULL,
+          "FechaSalida" TEXT NOT NULL,
+          "Total" TEXT NOT NULL,
+          "Huesped" TEXT NULL,
+          "AtendidoPor" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "TipoHabitacion" (
+          "IdTipoHabitacion" INTEGER NOT NULL CONSTRAINT "PK_TipoHabitacion" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Usuario" (
+          "IdUsuario" INTEGER NOT NULL CONSTRAINT "PK_Usuario" PRIMARY KEY AUTOINCREMENT,
+          "NombreUsuario" TEXT NOT NULL,
+          "Clave" TEXT NOT NULL,
+          "Rol" TEXT NOT NULL
+      );
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelApp.W
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (Size = 3), @p1='?' (Size = 1), @p2='?' (Size = 16), @p3='?' (Size = 4), @p4='?' (Size = 1)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Cliente" ("Apellido", "Cedula", "Correo", "Nombre", "Telefono")
+      VALUES (@p0, @p1, @p2, @p3, @p4)
+      RETURNING "IdCliente";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Boolean), @p2='?', @p3='?' (DbType = Int32), @p4='?' (Size = 3), @p5='?' (DbType = Decimal), @p6='?' (DbType = Decimal), @p7='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Habitaciones" ("Capacidad", "Disponible", "Estado", "IdPiso", "Numero", "Precio", "PrecioNoche", "Tipo")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
+      RETURNING "IdHabitacion";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Boolean), @p2='?', @p3='?' (DbType = Int32), @p4='?' (Size = 3), @p5='?' (DbType = Decimal), @p6='?' (DbType = Decimal), @p7='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Habitaciones" ("Capacidad", "Disponible", "Estado", "IdPiso", "Numero", "Precio", "PrecioNoche", "Tipo")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
+      RETURNING "IdHabitacion";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "c"."IdCliente", "c"."Apellido", "c"."Cedula", "c"."Correo", "c"."Nombre", "c"."Telefono"
+      FROM "Cliente" AS "c"
+      WHERE "c"."IdCliente" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "h"."IdHabitacion", "h"."Capacidad", "h"."Disponible", "h"."Estado", "h"."IdPiso", "h"."Numero", "h"."Precio", "h"."PrecioNoche", "h"."Tipo"
+      FROM "Habitaciones" AS "h"
+      WHERE "h"."IdHabitacion" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@idHabitacion='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "r"."IdReserva", "r"."AtendidoPor", "r"."FechaEntrada", "r"."FechaSalida", "r"."Huesped", "r"."IdCliente", "r"."IdHabitacion", "r"."Total"
+      FROM "Reservas" AS "r"
+      WHERE "r"."IdHabitacion" = @idHabitacion
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?', @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Reservas" ("AtendidoPor", "FechaEntrada", "FechaSalida", "Huesped", "IdCliente", "IdHabitacion", "Total")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6)
+      RETURNING "IdReserva";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "c"."IdCliente", "c"."Apellido", "c"."Cedula", "c"."Correo", "c"."Nombre", "c"."Telefono"
+      FROM "Cliente" AS "c"
+      WHERE "c"."IdCliente" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "h"."IdHabitacion", "h"."Capacidad", "h"."Disponible", "h"."Estado", "h"."IdPiso", "h"."Numero", "h"."Precio", "h"."PrecioNoche", "h"."Tipo"
+      FROM "Habitaciones" AS "h"
+      WHERE "h"."IdHabitacion" = @p
+      LIMIT 1
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (72ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      PRAGMA journal_mode = 'wal';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Build" (
+          "IdBuild" INTEGER NOT NULL CONSTRAINT "PK_Build" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NOT NULL,
+          "CantidadPisos" INTEGER NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Cliente" (
+          "IdCliente" INTEGER NOT NULL CONSTRAINT "PK_Cliente" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Empleado" (
+          "IdEmpleado" INTEGER NOT NULL CONSTRAINT "PK_Empleado" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Cargo" TEXT NOT NULL,
+          "Salario" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Habitaciones" (
+          "IdHabitacion" INTEGER NOT NULL CONSTRAINT "PK_Habitaciones" PRIMARY KEY AUTOINCREMENT,
+          "Numero" TEXT NOT NULL,
+          "Capacidad" INTEGER NOT NULL,
+          "PrecioNoche" TEXT NOT NULL,
+          "Disponible" INTEGER NOT NULL,
+          "IdPiso" INTEGER NOT NULL,
+          "Precio" TEXT NOT NULL,
+          "Tipo" TEXT NOT NULL,
+          "Estado" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Piso" (
+          "IdPiso" INTEGER NOT NULL CONSTRAINT "PK_Piso" PRIMARY KEY AUTOINCREMENT,
+          "NumeroPiso" INTEGER NOT NULL,
+          "IdBuild" INTEGER NOT NULL,
+          "Nombre" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Reservas" (
+          "IdReserva" INTEGER NOT NULL CONSTRAINT "PK_Reservas" PRIMARY KEY AUTOINCREMENT,
+          "IdCliente" INTEGER NOT NULL,
+          "IdHabitacion" INTEGER NOT NULL,
+          "FechaEntrada" TEXT NOT NULL,
+          "FechaSalida" TEXT NOT NULL,
+          "Total" TEXT NOT NULL,
+          "Huesped" TEXT NULL,
+          "AtendidoPor" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "TipoHabitacion" (
+          "IdTipoHabitacion" INTEGER NOT NULL CONSTRAINT "PK_TipoHabitacion" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Usuario" (
+          "IdUsuario" INTEGER NOT NULL CONSTRAINT "PK_Usuario" PRIMARY KEY AUTOINCREMENT,
+          "NombreUsuario" TEXT NOT NULL,
+          "Clave" TEXT NOT NULL,
+          "Rol" TEXT NOT NULL
+      );
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelApp.W
+  Passed HotelManagement.IntegrationTests.FlujoReservaConBaseDeDatosTests.ReservaSolapada_SeRechaza_YNoSeGuarda [1 s]
+  Passed HotelManagement.IntegrationTests.FlujoReservaConBaseDeDatosTests.Actualizar_YEliminar_UsanLosRepositoriosReales [76 ms]
+  Passed HotelManagement.IntegrationTests.FlujoReservaConBaseDeDatosTests.ReservaValida_SeGuardaEnLaTablaReservas [106 ms]
+  Passed HotelManagement.IntegrationTests.ApiHttpTests.ReservaQueViolaUnaRegla_Responde422_ConElMotivo(habitacion: 1, entrada: "2026-12-10", salida: "2026-12-08", motivo: "fecha de salida") [1 s]
+  Passed HotelManagement.IntegrationTests.ApiHttpTests.ReservaQueViolaUnaRegla_Responde422_ConElMotivo(habitacion: 2, entrada: "2026-12-10", salida: "2026-12-12", motivo: "no est├í disponible") [423 ms]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (Size = 3), @p1='?' (Size = 1), @p2='?' (Size = 16), @p3='?' (Size = 4), @p4='?' (Size = 1)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Cliente" ("Apellido", "Cedula", "Correo", "Nombre", "Telefono")
+      VALUES (@p0, @p1, @p2, @p3, @p4)
+      RETURNING "IdCliente";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Boolean), @p2='?', @p3='?' (DbType = Int32), @p4='?' (Size = 3), @p5='?' (DbType = Decimal), @p6='?' (DbType = Decimal), @p7='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Habitaciones" ("Capacidad", "Disponible", "Estado", "IdPiso", "Numero", "Precio", "PrecioNoche", "Tipo")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
+      RETURNING "IdHabitacion";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Boolean), @p2='?', @p3='?' (DbType = Int32), @p4='?' (Size = 3), @p5='?' (DbType = Decimal), @p6='?' (DbType = Decimal), @p7='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Habitaciones" ("Capacidad", "Disponible", "Estado", "IdPiso", "Numero", "Precio", "PrecioNoche", "Tipo")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
+      RETURNING "IdHabitacion";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "c"."IdCliente", "c"."Apellido", "c"."Cedula", "c"."Correo", "c"."Nombre", "c"."Telefono"
+      FROM "Cliente" AS "c"
+      WHERE "c"."IdCliente" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "h"."IdHabitacion", "h"."Capacidad", "h"."Disponible", "h"."Estado", "h"."IdPiso", "h"."Numero", "h"."Precio", "h"."PrecioNoche", "h"."Tipo"
+      FROM "Habitaciones" AS "h"
+      WHERE "h"."IdHabitacion" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@idHabitacion='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "r"."IdReserva", "r"."AtendidoPor", "r"."FechaEntrada", "r"."FechaSalida", "r"."Huesped", "r"."IdCliente", "r"."IdHabitacion", "r"."Total"
+      FROM "Reservas" AS "r"
+      WHERE "r"."IdHabitacion" = @idHabitacion
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?', @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Reservas" ("AtendidoPor", "FechaEntrada", "FechaSalida", "Huesped", "IdCliente", "IdHabitacion", "Total")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6)
+      RETURNING "IdReserva";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "c"."IdCliente", "c"."Apellido", "c"."Cedula", "c"."Correo", "c"."Nombre", "c"."Telefono"
+      FROM "Cliente" AS "c"
+      WHERE "c"."IdCliente" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "h"."IdHabitacion", "h"."Capacidad", "h"."Disponible", "h"."Estado", "h"."IdPiso", "h"."Numero", "h"."Precio", "h"."PrecioNoche", "h"."Tipo"
+      FROM "Habitaciones" AS "h"
+      WHERE "h"."IdHabitacion" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@idHabitacion='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "r"."IdReserva", "r"."AtendidoPor", "r"."FechaEntrada", "r"."FechaSalida", "r"."Huesped", "r"."IdCliente", "r"."IdHabitacion", "r"."Total"
+      FROM "Reservas" AS "r"
+      WHERE "r"."IdHabitacion" = @idHabitacion
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (35ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      PRAGMA journal_mode = 'wal';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Build" (
+          "IdBuild" INTEGER NOT NULL CONSTRAINT "PK_Build" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NOT NULL,
+          "CantidadPisos" INTEGER NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Cliente" (
+          "IdCliente" INTEGER NOT NULL CONSTRAINT "PK_Cliente" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Empleado" (
+          "IdEmpleado" INTEGER NOT NULL CONSTRAINT "PK_Empleado" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Cargo" TEXT NOT NULL,
+          "Salario" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Habitaciones" (
+          "IdHabitacion" INTEGER NOT NULL CONSTRAINT "PK_Habitaciones" PRIMARY KEY AUTOINCREMENT,
+          "Numero" TEXT NOT NULL,
+          "Capacidad" INTEGER NOT NULL,
+          "PrecioNoche" TEXT NOT NULL,
+          "Disponible" INTEGER NOT NULL,
+          "IdPiso" INTEGER NOT NULL,
+          "Precio" TEXT NOT NULL,
+          "Tipo" TEXT NOT NULL,
+          "Estado" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Piso" (
+          "IdPiso" INTEGER NOT NULL CONSTRAINT "PK_Piso" PRIMARY KEY AUTOINCREMENT,
+          "NumeroPiso" INTEGER NOT NULL,
+          "IdBuild" INTEGER NOT NULL,
+          "Nombre" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Reservas" (
+          "IdReserva" INTEGER NOT NULL CONSTRAINT "PK_Reservas" PRIMARY KEY AUTOINCREMENT,
+          "IdCliente" INTEGER NOT NULL,
+          "IdHabitacion" INTEGER NOT NULL,
+          "FechaEntrada" TEXT NOT NULL,
+          "FechaSalida" TEXT NOT NULL,
+          "Total" TEXT NOT NULL,
+          "Huesped" TEXT NULL,
+          "AtendidoPor" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "TipoHabitacion" (
+          "IdTipoHabitacion" INTEGER NOT NULL CONSTRAINT "PK_TipoHabitacion" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Usuario" (
+          "IdUsuario" INTEGER NOT NULL CONSTRAINT "PK_Usuario" PRIMARY KEY AUTOINCREMENT,
+          "NombreUsuario" TEXT NOT NULL,
+          "Clave" TEXT NOT NULL,
+          "Rol" TEXT NOT NULL
+      );
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelApp.W
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (Size = 3), @p1='?' (Size = 1), @p2='?' (Size = 16), @p3='?' (Size = 4), @p4='?' (Size = 1)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Cliente" ("Apellido", "Cedula", "Correo", "Nombre", "Telefono")
+      VALUES (@p0, @p1, @p2, @p3, @p4)
+      RETURNING "IdCliente";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Boolean), @p2='?', @p3='?' (DbType = Int32), @p4='?' (Size = 3), @p5='?' (DbType = Decimal), @p6='?' (DbType = Decimal), @p7='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Habitaciones" ("Capacidad", "Disponible", "Estado", "IdPiso", "Numero", "Precio", "PrecioNoche", "Tipo")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
+      RETURNING "IdHabitacion";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Boolean), @p2='?', @p3='?' (DbType = Int32), @p4='?' (Size = 3), @p5='?' (DbType = Decimal), @p6='?' (DbType = Decimal), @p7='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Habitaciones" ("Capacidad", "Disponible", "Estado", "IdPiso", "Numero", "Precio", "PrecioNoche", "Tipo")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
+      RETURNING "IdHabitacion";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "c"."IdCliente", "c"."Apellido", "c"."Cedula", "c"."Correo", "c"."Nombre", "c"."Telefono"
+      FROM "Cliente" AS "c"
+      WHERE "c"."IdCliente" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "h"."IdHabitacion", "h"."Capacidad", "h"."Disponible", "h"."Estado", "h"."IdPiso", "h"."Numero", "h"."Precio", "h"."PrecioNoche", "h"."Tipo"
+      FROM "Habitaciones" AS "h"
+      WHERE "h"."IdHabitacion" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@idHabitacion='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "r"."IdReserva", "r"."AtendidoPor", "r"."FechaEntrada", "r"."FechaSalida", "r"."Huesped", "r"."IdCliente", "r"."IdHabitacion", "r"."Total"
+      FROM "Reservas" AS "r"
+      WHERE "r"."IdHabitacion" = @idHabitacion
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?', @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Reservas" ("AtendidoPor", "FechaEntrada", "FechaSalida", "Huesped", "IdCliente", "IdHabitacion", "Total")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6)
+      RETURNING "IdReserva";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "c"."IdCliente", "c"."Apellido", "c"."Cedula", "c"."Correo", "c"."Nombre", "c"."Telefono"
+      FROM "Cliente" AS "c"
+      WHERE "c"."IdCliente" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@idCliente='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "r"."IdReserva", "r"."AtendidoPor", "r"."FechaEntrada", "r"."FechaSalida", "r"."Huesped", "r"."IdCliente", "r"."IdHabitacion", "r"."Total"
+      FROM "Reservas" AS "r"
+      WHERE "r"."IdCliente" = @idCliente
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "c"."IdCliente", "c"."Apellido", "c"."Cedula", "c"."Correo", "c"."Nombre", "c"."Telefono"
+      FROM "Cliente" AS "c"
+      WHERE "c"."IdCliente" = @p
+      LIMIT 1
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (41ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      PRAGMA journal_mode = 'wal';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Build" (
+          "IdBuild" INTEGER NOT NULL CONSTRAINT "PK_Build" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NOT NULL,
+          "CantidadPisos" INTEGER NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Cliente" (
+          "IdCliente" INTEGER NOT NULL CONSTRAINT "PK_Cliente" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Empleado" (
+          "IdEmpleado" INTEGER NOT NULL CONSTRAINT "PK_Empleado" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Cargo" TEXT NOT NULL,
+          "Salario" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Habitaciones" (
+          "IdHabitacion" INTEGER NOT NULL CONSTRAINT "PK_Habitaciones" PRIMARY KEY AUTOINCREMENT,
+          "Numero" TEXT NOT NULL,
+          "Capacidad" INTEGER NOT NULL,
+          "PrecioNoche" TEXT NOT NULL,
+          "Disponible" INTEGER NOT NULL,
+          "IdPiso" INTEGER NOT NULL,
+          "Precio" TEXT NOT NULL,
+          "Tipo" TEXT NOT NULL,
+          "Estado" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Piso" (
+          "IdPiso" INTEGER NOT NULL CONSTRAINT "PK_Piso" PRIMARY KEY AUTOINCREMENT,
+          "NumeroPiso" INTEGER NOT NULL,
+          "IdBuild" INTEGER NOT NULL,
+          "Nombre" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Reservas" (
+          "IdReserva" INTEGER NOT NULL CONSTRAINT "PK_Reservas" PRIMARY KEY AUTOINCREMENT,
+          "IdCliente" INTEGER NOT NULL,
+          "IdHabitacion" INTEGER NOT NULL,
+          "FechaEntrada" TEXT NOT NULL,
+          "FechaSalida" TEXT NOT NULL,
+          "Total" TEXT NOT NULL,
+          "Huesped" TEXT NULL,
+          "AtendidoPor" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "TipoHabitacion" (
+          "IdTipoHabitacion" INTEGER NOT NULL CONSTRAINT "PK_TipoHabitacion" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Usuario" (
+          "IdUsuario" INTEGER NOT NULL CONSTRAINT "PK_Usuario" PRIMARY KEY AUTOINCREMENT,
+          "NombreUsuario" TEXT NOT NULL,
+          "Clave" TEXT NOT NULL,
+          "Rol" TEXT NOT NULL
+      );
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelApp.W
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (Size = 8), @p1='?' (Size = 5), @p2='?' (Size = 13)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Usuario" ("Clave", "NombreUsuario", "Rol")
+      VALUES (@p0, @p1, @p2)
+      RETURNING "IdUsuario";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "u"."IdUsuario", "u"."Clave", "u"."NombreUsuario", "u"."Rol"
+      FROM "Usuario" AS "u"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "u"."IdUsuario", "u"."Clave", "u"."NombreUsuario", "u"."Rol"
+      FROM "Usuario" AS "u"
+      WHERE "u"."IdUsuario" = @p
+      LIMIT 1
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      PRAGMA journal_mode = 'wal';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Build" (
+          "IdBuild" INTEGER NOT NULL CONSTRAINT "PK_Build" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NOT NULL,
+          "CantidadPisos" INTEGER NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Cliente" (
+          "IdCliente" INTEGER NOT NULL CONSTRAINT "PK_Cliente" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Empleado" (
+          "IdEmpleado" INTEGER NOT NULL CONSTRAINT "PK_Empleado" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Cargo" TEXT NOT NULL,
+          "Salario" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Habitaciones" (
+          "IdHabitacion" INTEGER NOT NULL CONSTRAINT "PK_Habitaciones" PRIMARY KEY AUTOINCREMENT,
+          "Numero" TEXT NOT NULL,
+          "Capacidad" INTEGER NOT NULL,
+          "PrecioNoche" TEXT NOT NULL,
+          "Disponible" INTEGER NOT NULL,
+          "IdPiso" INTEGER NOT NULL,
+          "Precio" TEXT NOT NULL,
+          "Tipo" TEXT NOT NULL,
+          "Estado" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Piso" (
+          "IdPiso" INTEGER NOT NULL CONSTRAINT "PK_Piso" PRIMARY KEY AUTOINCREMENT,
+          "NumeroPiso" INTEGER NOT NULL,
+          "IdBuild" INTEGER NOT NULL,
+          "Nombre" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Reservas" (
+          "IdReserva" INTEGER NOT NULL CONSTRAINT "PK_Reservas" PRIMARY KEY AUTOINCREMENT,
+          "IdCliente" INTEGER NOT NULL,
+          "IdHabitacion" INTEGER NOT NULL,
+          "FechaEntrada" TEXT NOT NULL,
+          "FechaSalida" TEXT NOT NULL,
+          "Total" TEXT NOT NULL,
+          "Huesped" TEXT NULL,
+          "AtendidoPor" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "TipoHabitacion" (
+          "IdTipoHabitacion" INTEGER NOT NULL CONSTRAINT "PK_TipoHabitacion" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Usuario" (
+          "IdUsuario" INTEGER NOT NULL CONSTRAINT "PK_Usuario" PRIMARY KEY AUTOINCREMENT,
+          "NombreUsuario" TEXT NOT NULL,
+          "Clave" TEXT NOT NULL,
+          "Rol" TEXT NOT NULL
+      );
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelApp.W
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 9), @p2='?' (Size = 7)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Build" ("CantidadPisos", "Descripcion", "Nombre")
+      VALUES (@p0, @p1, @p2)
+      RETURNING "IdBuild";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "b"."IdBuild", "b"."CantidadPisos", "b"."Descripcion", "b"."Nombre"
+      FROM "Build" AS "b"
+      WHERE "b"."IdBuild" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = Int32), @p1='?' (Size = 10)], CommandType='Text', CommandTimeout='30']
+      UPDATE "Build" SET "CantidadPisos" = @p0, "Descripcion" = @p1
+      WHERE "IdBuild" = @p2
+      RETURNING 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "b"."IdBuild", "b"."CantidadPisos", "b"."Descripcion", "b"."Nombre"
+      FROM "Build" AS "b"
+      WHERE "b"."IdBuild" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "b"."IdBuild", "b"."CantidadPisos", "b"."Descripcion", "b"."Nombre"
+      FROM "Build" AS "b"
+      WHERE "b"."IdBuild" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      DELETE FROM "Build"
+      WHERE "IdBuild" = @p0
+      RETURNING 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "b"."IdBuild", "b"."CantidadPisos", "b"."Descripcion", "b"."Nombre"
+      FROM "Build" AS "b"
+      WHERE "b"."IdBuild" = @p
+      LIMIT 1
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      PRAGMA journal_mode = 'wal';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Build" (
+          "IdBuild" INTEGER NOT NULL CONSTRAINT "PK_Build" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NOT NULL,
+          "CantidadPisos" INTEGER NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Cliente" (
+          "IdCliente" INTEGER NOT NULL CONSTRAINT "PK_Cliente" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Empleado" (
+          "IdEmpleado" INTEGER NOT NULL CONSTRAINT "PK_Empleado" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Cargo" TEXT NOT NULL,
+          "Salario" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Habitaciones" (
+          "IdHabitacion" INTEGER NOT NULL CONSTRAINT "PK_Habitaciones" PRIMARY KEY AUTOINCREMENT,
+          "Numero" TEXT NOT NULL,
+          "Capacidad" INTEGER NOT NULL,
+          "PrecioNoche" TEXT NOT NULL,
+          "Disponible" INTEGER NOT NULL,
+          "IdPiso" INTEGER NOT NULL,
+          "Precio" TEXT NOT NULL,
+          "Tipo" TEXT NOT NULL,
+          "Estado" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Piso" (
+          "IdPiso" INTEGER NOT NULL CONSTRAINT "PK_Piso" PRIMARY KEY AUTOINCREMENT,
+          "NumeroPiso" INTEGER NOT NULL,
+          "IdBuild" INTEGER NOT NULL,
+          "Nombre" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Reservas" (
+          "IdReserva" INTEGER NOT NULL CONSTRAINT "PK_Reservas" PRIMARY KEY AUTOINCREMENT,
+          "IdCliente" INTEGER NOT NULL,
+          "IdHabitacion" INTEGER NOT NULL,
+          "FechaEntrada" TEXT NOT NULL,
+          "FechaSalida" TEXT NOT NULL,
+          "Total" TEXT NOT NULL,
+          "Huesped" TEXT NULL,
+          "AtendidoPor" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "TipoHabitacion" (
+          "IdTipoHabitacion" INTEGER NOT NULL CONSTRAINT "PK_TipoHabitacion" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Usuario" (
+          "IdUsuario" INTEGER NOT NULL CONSTRAINT "PK_Usuario" PRIMARY KEY AUTOINCREMENT,
+          "NombreUsuario" TEXT NOT NULL,
+          "Clave" TEXT NOT NULL,
+          "Rol" TEXT NOT NULL
+      );
+  Passed HotelManagement.IntegrationTests.ApiHttpTests.ReservaQueViolaUnaRegla_Responde422_ConElMotivo(habitacion: 1, entrada: "2026-12-03", salida: "2026-12-06", motivo: "ya est├í reservada") [504 ms]
+  Passed HotelManagement.IntegrationTests.ApiHttpTests.BorrarClienteConReservas_Responde409_YNoLoBorra [525 ms]
+  Passed HotelManagement.IntegrationTests.ApiHttpTests.UsuarioApi_NuncaDevuelveLaClave [332 ms]
+  Passed HotelManagement.IntegrationTests.ApiHttpTests.CrudCompleto_PorHttp [290 ms]
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelApp.W
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      PRAGMA journal_mode = 'wal';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Build" (
+          "IdBuild" INTEGER NOT NULL CONSTRAINT "PK_Build" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NOT NULL,
+          "CantidadPisos" INTEGER NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Cliente" (
+          "IdCliente" INTEGER NOT NULL CONSTRAINT "PK_Cliente" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Empleado" (
+          "IdEmpleado" INTEGER NOT NULL CONSTRAINT "PK_Empleado" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Cargo" TEXT NOT NULL,
+          "Salario" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Habitaciones" (
+          "IdHabitacion" INTEGER NOT NULL CONSTRAINT "PK_Habitaciones" PRIMARY KEY AUTOINCREMENT,
+          "Numero" TEXT NOT NULL,
+          "Capacidad" INTEGER NOT NULL,
+          "PrecioNoche" TEXT NOT NULL,
+          "Disponible" INTEGER NOT NULL,
+          "IdPiso" INTEGER NOT NULL,
+          "Precio" TEXT NOT NULL,
+          "Tipo" TEXT NOT NULL,
+          "Estado" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Piso" (
+          "IdPiso" INTEGER NOT NULL CONSTRAINT "PK_Piso" PRIMARY KEY AUTOINCREMENT,
+          "NumeroPiso" INTEGER NOT NULL,
+          "IdBuild" INTEGER NOT NULL,
+          "Nombre" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Reservas" (
+          "IdReserva" INTEGER NOT NULL CONSTRAINT "PK_Reservas" PRIMARY KEY AUTOINCREMENT,
+          "IdCliente" INTEGER NOT NULL,
+          "IdHabitacion" INTEGER NOT NULL,
+          "FechaEntrada" TEXT NOT NULL,
+          "FechaSalida" TEXT NOT NULL,
+          "Total" TEXT NOT NULL,
+          "Huesped" TEXT NULL,
+          "AtendidoPor" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "TipoHabitacion" (
+          "IdTipoHabitacion" INTEGER NOT NULL CONSTRAINT "PK_TipoHabitacion" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Usuario" (
+          "IdUsuario" INTEGER NOT NULL CONSTRAINT "PK_Usuario" PRIMARY KEY AUTOINCREMENT,
+          "NombreUsuario" TEXT NOT NULL,
+          "Clave" TEXT NOT NULL,
+          "Rol" TEXT NOT NULL
+      );
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelApp.W
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "b"."IdBuild", "b"."CantidadPisos", "b"."Descripcion", "b"."Nombre"
+      FROM "Build" AS "b"
+      WHERE "b"."IdBuild" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "b"."IdBuild", "b"."CantidadPisos", "b"."Descripcion", "b"."Nombre"
+      FROM "Build" AS "b"
+      WHERE "b"."IdBuild" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "b"."IdBuild", "b"."CantidadPisos", "b"."Descripcion", "b"."Nombre"
+      FROM "Build" AS "b"
+      WHERE "b"."IdBuild" = @p
+      LIMIT 1
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      PRAGMA journal_mode = 'wal';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Build" (
+          "IdBuild" INTEGER NOT NULL CONSTRAINT "PK_Build" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NOT NULL,
+          "CantidadPisos" INTEGER NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Cliente" (
+          "IdCliente" INTEGER NOT NULL CONSTRAINT "PK_Cliente" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Empleado" (
+          "IdEmpleado" INTEGER NOT NULL CONSTRAINT "PK_Empleado" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Cargo" TEXT NOT NULL,
+          "Salario" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Habitaciones" (
+          "IdHabitacion" INTEGER NOT NULL CONSTRAINT "PK_Habitaciones" PRIMARY KEY AUTOINCREMENT,
+          "Numero" TEXT NOT NULL,
+          "Capacidad" INTEGER NOT NULL,
+          "PrecioNoche" TEXT NOT NULL,
+          "Disponible" INTEGER NOT NULL,
+          "IdPiso" INTEGER NOT NULL,
+          "Precio" TEXT NOT NULL,
+          "Tipo" TEXT NOT NULL,
+          "Estado" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Piso" (
+          "IdPiso" INTEGER NOT NULL CONSTRAINT "PK_Piso" PRIMARY KEY AUTOINCREMENT,
+          "NumeroPiso" INTEGER NOT NULL,
+          "IdBuild" INTEGER NOT NULL,
+          "Nombre" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Reservas" (
+          "IdReserva" INTEGER NOT NULL CONSTRAINT "PK_Reservas" PRIMARY KEY AUTOINCREMENT,
+          "IdCliente" INTEGER NOT NULL,
+          "IdHabitacion" INTEGER NOT NULL,
+          "FechaEntrada" TEXT NOT NULL,
+          "FechaSalida" TEXT NOT NULL,
+          "Total" TEXT NOT NULL,
+          "Huesped" TEXT NULL,
+          "AtendidoPor" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "TipoHabitacion" (
+          "IdTipoHabitacion" INTEGER NOT NULL CONSTRAINT "PK_TipoHabitacion" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Usuario" (
+          "IdUsuario" INTEGER NOT NULL CONSTRAINT "PK_Usuario" PRIMARY KEY AUTOINCREMENT,
+          "NombreUsuario" TEXT NOT NULL,
+          "Clave" TEXT NOT NULL,
+          "Rol" TEXT NOT NULL
+      );
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelApp.W
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      PRAGMA journal_mode = 'wal';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Build" (
+          "IdBuild" INTEGER NOT NULL CONSTRAINT "PK_Build" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NOT NULL,
+          "CantidadPisos" INTEGER NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Cliente" (
+          "IdCliente" INTEGER NOT NULL CONSTRAINT "PK_Cliente" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Empleado" (
+          "IdEmpleado" INTEGER NOT NULL CONSTRAINT "PK_Empleado" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Cargo" TEXT NOT NULL,
+          "Salario" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Habitaciones" (
+          "IdHabitacion" INTEGER NOT NULL CONSTRAINT "PK_Habitaciones" PRIMARY KEY AUTOINCREMENT,
+          "Numero" TEXT NOT NULL,
+          "Capacidad" INTEGER NOT NULL,
+          "PrecioNoche" TEXT NOT NULL,
+          "Disponible" INTEGER NOT NULL,
+          "IdPiso" INTEGER NOT NULL,
+          "Precio" TEXT NOT NULL,
+          "Tipo" TEXT NOT NULL,
+          "Estado" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Piso" (
+          "IdPiso" INTEGER NOT NULL CONSTRAINT "PK_Piso" PRIMARY KEY AUTOINCREMENT,
+          "NumeroPiso" INTEGER NOT NULL,
+          "IdBuild" INTEGER NOT NULL,
+          "Nombre" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Reservas" (
+          "IdReserva" INTEGER NOT NULL CONSTRAINT "PK_Reservas" PRIMARY KEY AUTOINCREMENT,
+          "IdCliente" INTEGER NOT NULL,
+          "IdHabitacion" INTEGER NOT NULL,
+          "FechaEntrada" TEXT NOT NULL,
+          "FechaSalida" TEXT NOT NULL,
+          "Total" TEXT NOT NULL,
+          "Huesped" TEXT NULL,
+          "AtendidoPor" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "TipoHabitacion" (
+          "IdTipoHabitacion" INTEGER NOT NULL CONSTRAINT "PK_TipoHabitacion" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Usuario" (
+          "IdUsuario" INTEGER NOT NULL CONSTRAINT "PK_Usuario" PRIMARY KEY AUTOINCREMENT,
+          "NombreUsuario" TEXT NOT NULL,
+          "Clave" TEXT NOT NULL,
+          "Rol" TEXT NOT NULL
+      );
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelApp.W
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (Size = 3), @p1='?' (Size = 1), @p2='?' (Size = 16), @p3='?' (Size = 4), @p4='?' (Size = 1)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Cliente" ("Apellido", "Cedula", "Correo", "Nombre", "Telefono")
+      VALUES (@p0, @p1, @p2, @p3, @p4)
+      RETURNING "IdCliente";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Boolean), @p2='?', @p3='?' (DbType = Int32), @p4='?' (Size = 3), @p5='?' (DbType = Decimal), @p6='?' (DbType = Decimal), @p7='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Habitaciones" ("Capacidad", "Disponible", "Estado", "IdPiso", "Numero", "Precio", "PrecioNoche", "Tipo")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
+      RETURNING "IdHabitacion";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Boolean), @p2='?', @p3='?' (DbType = Int32), @p4='?' (Size = 3), @p5='?' (DbType = Decimal), @p6='?' (DbType = Decimal), @p7='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Habitaciones" ("Capacidad", "Disponible", "Estado", "IdPiso", "Numero", "Precio", "PrecioNoche", "Tipo")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7)
+      RETURNING "IdHabitacion";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "c"."IdCliente", "c"."Apellido", "c"."Cedula", "c"."Correo", "c"."Nombre", "c"."Telefono"
+      FROM "Cliente" AS "c"
+      WHERE "c"."IdCliente" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "h"."IdHabitacion", "h"."Capacidad", "h"."Disponible", "h"."Estado", "h"."IdPiso", "h"."Numero", "h"."Precio", "h"."PrecioNoche", "h"."Tipo"
+      FROM "Habitaciones" AS "h"
+      WHERE "h"."IdHabitacion" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@idHabitacion='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "r"."IdReserva", "r"."AtendidoPor", "r"."FechaEntrada", "r"."FechaSalida", "r"."Huesped", "r"."IdCliente", "r"."IdHabitacion", "r"."Total"
+      FROM "Reservas" AS "r"
+      WHERE "r"."IdHabitacion" = @idHabitacion
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?', @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Reservas" ("AtendidoPor", "FechaEntrada", "FechaSalida", "Huesped", "IdCliente", "IdHabitacion", "Total")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6)
+      RETURNING "IdReserva";
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      PRAGMA journal_mode = 'wal';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Build" (
+          "IdBuild" INTEGER NOT NULL CONSTRAINT "PK_Build" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NOT NULL,
+          "CantidadPisos" INTEGER NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Cliente" (
+          "IdCliente" INTEGER NOT NULL CONSTRAINT "PK_Cliente" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Empleado" (
+          "IdEmpleado" INTEGER NOT NULL CONSTRAINT "PK_Empleado" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Apellido" TEXT NOT NULL,
+          "Cedula" TEXT NOT NULL,
+          "Telefono" TEXT NOT NULL,
+          "Cargo" TEXT NOT NULL,
+          "Salario" TEXT NOT NULL,
+          "Correo" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Habitaciones" (
+          "IdHabitacion" INTEGER NOT NULL CONSTRAINT "PK_Habitaciones" PRIMARY KEY AUTOINCREMENT,
+          "Numero" TEXT NOT NULL,
+          "Capacidad" INTEGER NOT NULL,
+          "PrecioNoche" TEXT NOT NULL,
+          "Disponible" INTEGER NOT NULL,
+          "IdPiso" INTEGER NOT NULL,
+          "Precio" TEXT NOT NULL,
+          "Tipo" TEXT NOT NULL,
+          "Estado" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Piso" (
+          "IdPiso" INTEGER NOT NULL CONSTRAINT "PK_Piso" PRIMARY KEY AUTOINCREMENT,
+          "NumeroPiso" INTEGER NOT NULL,
+          "IdBuild" INTEGER NOT NULL,
+          "Nombre" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Reservas" (
+          "IdReserva" INTEGER NOT NULL CONSTRAINT "PK_Reservas" PRIMARY KEY AUTOINCREMENT,
+          "IdCliente" INTEGER NOT NULL,
+          "IdHabitacion" INTEGER NOT NULL,
+          "FechaEntrada" TEXT NOT NULL,
+          "FechaSalida" TEXT NOT NULL,
+          "Total" TEXT NOT NULL,
+          "Huesped" TEXT NULL,
+          "AtendidoPor" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "TipoHabitacion" (
+          "IdTipoHabitacion" INTEGER NOT NULL CONSTRAINT "PK_TipoHabitacion" PRIMARY KEY AUTOINCREMENT,
+          "Nombre" TEXT NOT NULL,
+          "Descripcion" TEXT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Usuario" (
+          "IdUsuario" INTEGER NOT NULL CONSTRAINT "PK_Usuario" PRIMARY KEY AUTOINCREMENT,
+          "NombreUsuario" TEXT NOT NULL,
+          "Clave" TEXT NOT NULL,
+          "Rol" TEXT NOT NULL
+      );
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\jayde\source\repos\Gestion del Hotel Crown\HotelApp.W
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[xUnit.net 00:00:05.50]   Finished:    HotelManagement.Integration
+  Passed HotelManagement.IntegrationTests.ApiHttpTests.HabitacionConPrecioNegativo_Responde400 [185 ms]
+  Passed HotelManagement.IntegrationTests.ApiHttpTests.IdInexistente_Responde404_EnGetPutYDelete [292 ms]
+  Passed HotelManagement.IntegrationTests.ApiHttpTests.IdDeLaUrlDistintoAlDelCuerpo_Responde400 [169 ms]
+  Passed HotelManagement.IntegrationTests.ApiHttpTests.ReservaValida_Responde201_ConTotalCalculado [260 ms]
+  Passed HotelManagement.IntegrationTests.ApiHttpTests.DatosObligatoriosFaltantes_Responde400 [214 ms]
+
+Test Run Successful.
+Total tests: 16
+     Passed: 16
+ Total time: 6.2530 Seconds
+     1>Done Building Project "C:\Users\jayde\source\repos\Gestion del Hotel Crown\Gestion del Hotel Crown.slnx" (VSTest target(s)).
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.93

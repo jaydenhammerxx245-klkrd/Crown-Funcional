@@ -13,10 +13,10 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.24.2-preview.1" />
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\HotelManagement.API\HotelManagement.API.csproj" />
     <ProjectReference Include="..\HotelManagement.BL\HotelManagement.BL.csproj" />
     <!-- Raíz de composición: solo Program.cs usa la DAL, para registrar las implementaciones. -->
     <ProjectReference Include="..\HotelManagement.DAL\HotelManagement.DAL.csproj" />
